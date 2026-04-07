@@ -1,0 +1,4935 @@
+jobs:
+  stage_0_job_0:
+    name: mutex ament-package ament-cmake-core
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs: []
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros2-distro-mutex ros-kilted-ament-package ros-kilted-ament-cmake-core
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros2-distro-mutex ros-kilted-ament-package ros-kilted-ament-cmake-core
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_1_job_1:
+    name: ros-workspace ros-environment
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_0_job_0
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-ros-workspace ros-kilted-ros-environment
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-ros-workspace ros-kilted-ros-environment
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_2_job_2:
+    name: ament-lint ament-cmake-python gtest-vendor ament-cmake-libraries ament-cmake-include-directories
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_1_job_1
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-ament-lint ros-kilted-ament-cmake-python ros-kilted-gtest-vendor
+        ros-kilted-ament-cmake-libraries ros-kilted-ament-cmake-include-directories
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-ament-lint ros-kilted-ament-cmake-python ros-kilted-gtest-vendor
+          ros-kilted-ament-cmake-libraries ros-kilted-ament-cmake-include-directories
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_2_job_3:
+    name: ament-cmake-export-libraries ament-cmake-version ament-cmake-export-link-flags
+      ament-cmake-export-include-directories ament-cmake-export-definitions
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_1_job_1
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-ament-cmake-export-libraries ros-kilted-ament-cmake-version
+        ros-kilted-ament-cmake-export-link-flags ros-kilted-ament-cmake-export-include-directories
+        ros-kilted-ament-cmake-export-definitions
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-ament-cmake-export-libraries ros-kilted-ament-cmake-version
+          ros-kilted-ament-cmake-export-link-flags ros-kilted-ament-cmake-export-include-directories
+          ros-kilted-ament-cmake-export-definitions
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_2_job_4:
+    name: osrf-pycommon google-benchmark-vendor osrf-testing-tools-cpp test-interface-files
+      iceoryx-hoofs
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_1_job_1
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-osrf-pycommon ros-kilted-google-benchmark-vendor ros-kilted-osrf-testing-tools-cpp
+        ros-kilted-test-interface-files ros-kilted-iceoryx-hoofs
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-osrf-pycommon ros-kilted-google-benchmark-vendor
+          ros-kilted-osrf-testing-tools-cpp ros-kilted-test-interface-files ros-kilted-iceoryx-hoofs
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_2_job_5:
+    name: urdfdom-headers generate-parameter-library-py sdformat-test-files ruckig
+      proxsuite
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_1_job_1
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-urdfdom-headers ros-kilted-generate-parameter-library-py
+        ros-kilted-sdformat-test-files ros-kilted-ruckig ros-kilted-proxsuite
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-urdfdom-headers ros-kilted-generate-parameter-library-py
+          ros-kilted-sdformat-test-files ros-kilted-ruckig ros-kilted-proxsuite
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_2_job_6:
+    name: gtsam ros-industrial-cmake-boilerplate grid-map-cmake-helpers ompl cartographer
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_1_job_1
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-gtsam ros-kilted-ros-industrial-cmake-boilerplate ros-kilted-grid-map-cmake-helpers
+        ros-kilted-ompl ros-kilted-cartographer
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-gtsam ros-kilted-ros-industrial-cmake-boilerplate
+          ros-kilted-grid-map-cmake-helpers ros-kilted-ompl ros-kilted-cartographer
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_2_job_7:
+    name: eigenpy jrl-cmakemodules py-trees py-trees-js libcamera
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_1_job_1
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-eigenpy ros-kilted-jrl-cmakemodules ros-kilted-py-trees
+        ros-kilted-py-trees-js ros-kilted-libcamera
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-eigenpy ros-kilted-jrl-cmakemodules ros-kilted-py-trees
+          ros-kilted-py-trees-js ros-kilted-libcamera
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_2_job_8:
+    name: apriltag apriltag-mit magic-enum
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_1_job_1
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-apriltag ros-kilted-apriltag-mit ros-kilted-magic-enum
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-apriltag ros-kilted-apriltag-mit ros-kilted-magic-enum
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_3_job_9:
+    name: ament-flake8 ament-cmake-test ament-cmake-export-dependencies ament-cmake-target-dependencies
+      ament-cmake-export-targets
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_2_job_2
+    - stage_2_job_3
+    - stage_2_job_4
+    - stage_2_job_5
+    - stage_2_job_6
+    - stage_2_job_7
+    - stage_2_job_8
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-ament-flake8 ros-kilted-ament-cmake-test ros-kilted-ament-cmake-export-dependencies
+        ros-kilted-ament-cmake-target-dependencies ros-kilted-ament-cmake-export-targets
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-ament-flake8 ros-kilted-ament-cmake-test ros-kilted-ament-cmake-export-dependencies
+          ros-kilted-ament-cmake-target-dependencies ros-kilted-ament-cmake-export-targets
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_3_job_10:
+    name: ament-cmake-export-interfaces gmock-vendor iceoryx-posh backward-ros mrt-cmake-modules
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_2_job_2
+    - stage_2_job_3
+    - stage_2_job_4
+    - stage_2_job_5
+    - stage_2_job_6
+    - stage_2_job_7
+    - stage_2_job_8
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-ament-cmake-export-interfaces ros-kilted-gmock-vendor
+        ros-kilted-iceoryx-posh ros-kilted-backward-ros ros-kilted-mrt-cmake-modules
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-ament-cmake-export-interfaces ros-kilted-gmock-vendor
+          ros-kilted-iceoryx-posh ros-kilted-backward-ros ros-kilted-mrt-cmake-modules
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_3_job_11:
+    name: stomp hpp-fcl
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_2_job_2
+    - stage_2_job_3
+    - stage_2_job_4
+    - stage_2_job_5
+    - stage_2_job_6
+    - stage_2_job_7
+    - stage_2_job_8
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-stomp ros-kilted-hpp-fcl
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-stomp ros-kilted-hpp-fcl
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_4_job_12:
+    name: ament-pep257 ament-cmake-gtest ament-cmake-vendor-package ament-lint-auto
+      ament-cmake-pytest
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_3_job_9
+    - stage_3_job_10
+    - stage_3_job_11
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-ament-pep257 ros-kilted-ament-cmake-gtest ros-kilted-ament-cmake-vendor-package
+        ros-kilted-ament-lint-auto ros-kilted-ament-cmake-pytest
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-ament-pep257 ros-kilted-ament-cmake-gtest ros-kilted-ament-cmake-vendor-package
+          ros-kilted-ament-lint-auto ros-kilted-ament-cmake-pytest
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_4_job_13:
+    name: ament-cmake-google-benchmark iceoryx-binding-c lanelet2-core ament-cmake-catch2
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_3_job_9
+    - stage_3_job_10
+    - stage_3_job_11
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-ament-cmake-google-benchmark ros-kilted-iceoryx-binding-c
+        ros-kilted-lanelet2-core ros-kilted-ament-cmake-catch2
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-ament-cmake-google-benchmark ros-kilted-iceoryx-binding-c
+          ros-kilted-lanelet2-core ros-kilted-ament-cmake-catch2
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_5_job_14:
+    name: ament-copyright ament-cmake-gen-version-h ament-cmake-gmock cyclonedds lanelet2-traffic-rules
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_4_job_12
+    - stage_4_job_13
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-ament-copyright ros-kilted-ament-cmake-gen-version-h
+        ros-kilted-ament-cmake-gmock ros-kilted-cyclonedds ros-kilted-lanelet2-traffic-rules
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-ament-copyright ros-kilted-ament-cmake-gen-version-h
+          ros-kilted-ament-cmake-gmock ros-kilted-cyclonedds ros-kilted-lanelet2-traffic-rules
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_5_job_15:
+    name: lanelet2-io lanelet2-maps tf-transformations
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_4_job_12
+    - stage_4_job_13
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-lanelet2-io ros-kilted-lanelet2-maps ros-kilted-tf-transformations
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-lanelet2-io ros-kilted-lanelet2-maps ros-kilted-tf-transformations
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_6_job_16:
+    name: ament-xmllint ament-cmake lanelet2-routing lanelet2-projection
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_5_job_14
+    - stage_5_job_15
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-ament-xmllint ros-kilted-ament-cmake ros-kilted-lanelet2-routing
+        ros-kilted-lanelet2-projection
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-ament-xmllint ros-kilted-ament-cmake ros-kilted-lanelet2-routing
+          ros-kilted-lanelet2-projection
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_7_job_17:
+    name: ament-lint-cmake ament-mypy uncrustify-vendor ament-pycodestyle ament-cpplint
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_6_job_16
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-ament-lint-cmake ros-kilted-ament-mypy ros-kilted-uncrustify-vendor
+        ros-kilted-ament-pycodestyle ros-kilted-ament-cpplint
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-ament-lint-cmake ros-kilted-ament-mypy ros-kilted-uncrustify-vendor
+          ros-kilted-ament-pycodestyle ros-kilted-ament-cpplint
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_7_job_18:
+    name: fastcdr pybind11-vendor tcb-span tinyxml2-vendor tl-expected
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_6_job_16
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-fastcdr ros-kilted-pybind11-vendor ros-kilted-tcb-span
+        ros-kilted-tinyxml2-vendor ros-kilted-tl-expected
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-fastcdr ros-kilted-pybind11-vendor ros-kilted-tcb-span
+          ros-kilted-tinyxml2-vendor ros-kilted-tl-expected
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_7_job_19:
+    name: ament-cmake-auto ros2-control-test-assets domain-coordinator yaml-cpp-vendor
+      zstd-vendor
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_6_job_16
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-ament-cmake-auto ros-kilted-ros2-control-test-assets
+        ros-kilted-domain-coordinator ros-kilted-yaml-cpp-vendor ros-kilted-zstd-vendor
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-ament-cmake-auto ros-kilted-ros2-control-test-assets
+          ros-kilted-domain-coordinator ros-kilted-yaml-cpp-vendor ros-kilted-zstd-vendor
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_7_job_20:
+    name: liblz4-vendor ament-clang-format libcurl-vendor sqlite3-vendor moveit-resources-panda-description
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_6_job_16
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-liblz4-vendor ros-kilted-ament-clang-format ros-kilted-libcurl-vendor
+        ros-kilted-sqlite3-vendor ros-kilted-moveit-resources-panda-description
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-liblz4-vendor ros-kilted-ament-clang-format ros-kilted-libcurl-vendor
+          ros-kilted-sqlite3-vendor ros-kilted-moveit-resources-panda-description
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_7_job_21:
+    name: eigen-stl-containers moveit-resources-pr2-description moveit-common angles
+      moveit-resources-fanuc-description
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_6_job_16
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-eigen-stl-containers ros-kilted-moveit-resources-pr2-description
+        ros-kilted-moveit-common ros-kilted-angles ros-kilted-moveit-resources-fanuc-description
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-eigen-stl-containers ros-kilted-moveit-resources-pr2-description
+          ros-kilted-moveit-common ros-kilted-angles ros-kilted-moveit-resources-fanuc-description
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_7_job_22:
+    name: lanelet2-validation sdl2-vendor ament-black ur-client-library ublox-serialization
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_6_job_16
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-lanelet2-validation ros-kilted-sdl2-vendor ros-kilted-ament-black
+        ros-kilted-ur-client-library ros-kilted-ublox-serialization
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-lanelet2-validation ros-kilted-sdl2-vendor ros-kilted-ament-black
+          ros-kilted-ur-client-library ros-kilted-ublox-serialization
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_7_job_23:
+    name: dynamixel-sdk lanelet2-matching zenoh-cpp-vendor swri-serial-util
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_6_job_16
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-dynamixel-sdk ros-kilted-lanelet2-matching ros-kilted-zenoh-cpp-vendor
+        ros-kilted-swri-serial-util
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-dynamixel-sdk ros-kilted-lanelet2-matching ros-kilted-zenoh-cpp-vendor
+          ros-kilted-swri-serial-util
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_8_job_24:
+    name: ament-cmake-lint-cmake ament-index-python ament-uncrustify ament-cppcheck
+      rosidl-cli
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_7_job_17
+    - stage_7_job_18
+    - stage_7_job_19
+    - stage_7_job_20
+    - stage_7_job_21
+    - stage_7_job_22
+    - stage_7_job_23
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-ament-cmake-lint-cmake ros-kilted-ament-index-python
+        ros-kilted-ament-uncrustify ros-kilted-ament-cppcheck ros-kilted-rosidl-cli
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-ament-cmake-lint-cmake ros-kilted-ament-index-python
+          ros-kilted-ament-uncrustify ros-kilted-ament-cppcheck ros-kilted-rosidl-cli
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_8_job_25:
+    name: rpyutils mcap-vendor lanelet2-python ament-pyflakes
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_7_job_17
+    - stage_7_job_18
+    - stage_7_job_19
+    - stage_7_job_20
+    - stage_7_job_21
+    - stage_7_job_22
+    - stage_7_job_23
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-rpyutils ros-kilted-mcap-vendor ros-kilted-lanelet2-python
+        ros-kilted-ament-pyflakes
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-rpyutils ros-kilted-mcap-vendor ros-kilted-lanelet2-python
+          ros-kilted-ament-pyflakes
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_9_job_26:
+    name: ament-cmake-copyright launch xacro
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_8_job_24
+    - stage_8_job_25
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-ament-cmake-copyright ros-kilted-launch ros-kilted-xacro
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-ament-cmake-copyright ros-kilted-launch ros-kilted-xacro
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_10_job_27:
+    name: ament-cmake-xmllint ament-cmake-uncrustify ament-cmake-pep257 ament-cmake-flake8
+      ament-cmake-cpplint
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_9_job_26
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-ament-cmake-xmllint ros-kilted-ament-cmake-uncrustify
+        ros-kilted-ament-cmake-pep257 ros-kilted-ament-cmake-flake8 ros-kilted-ament-cmake-cpplint
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-ament-cmake-xmllint ros-kilted-ament-cmake-uncrustify
+          ros-kilted-ament-cmake-pep257 ros-kilted-ament-cmake-flake8 ros-kilted-ament-cmake-cpplint
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_10_job_28:
+    name: ament-cmake-cppcheck launch-yaml launch-xml ament-cmake-mypy eigen3-cmake-module
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_9_job_26
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-ament-cmake-cppcheck ros-kilted-launch-yaml ros-kilted-launch-xml
+        ros-kilted-ament-cmake-mypy ros-kilted-eigen3-cmake-module
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-ament-cmake-cppcheck ros-kilted-launch-yaml ros-kilted-launch-xml
+          ros-kilted-ament-cmake-mypy ros-kilted-eigen3-cmake-module
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_10_job_29:
+    name: ament-cmake-clang-format random-numbers moveit-resources-prbt-support ament-cmake-pyflakes
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_9_job_26
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-ament-cmake-clang-format ros-kilted-random-numbers ros-kilted-moveit-resources-prbt-support
+        ros-kilted-ament-cmake-pyflakes
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-ament-cmake-clang-format ros-kilted-random-numbers
+          ros-kilted-moveit-resources-prbt-support ros-kilted-ament-cmake-pyflakes
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_11_job_30:
+    name: ament-lint-common launch-testing foonathan-memory-vendor gz-cmake-vendor
+      rviz-ogre-vendor
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_10_job_27
+    - stage_10_job_28
+    - stage_10_job_29
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-ament-lint-common ros-kilted-launch-testing ros-kilted-foonathan-memory-vendor
+        ros-kilted-gz-cmake-vendor ros-kilted-rviz-ogre-vendor
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-ament-lint-common ros-kilted-launch-testing ros-kilted-foonathan-memory-vendor
+          ros-kilted-gz-cmake-vendor ros-kilted-rviz-ogre-vendor
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_11_job_31:
+    name: rviz-assimp-vendor autoware-lint-common rmf-utils gz-dartsim-vendor ament-cmake-black
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_10_job_27
+    - stage_10_job_28
+    - stage_10_job_29
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-rviz-assimp-vendor ros-kilted-autoware-lint-common ros-kilted-rmf-utils
+        ros-kilted-gz-dartsim-vendor ros-kilted-ament-cmake-black
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-rviz-assimp-vendor ros-kilted-autoware-lint-common
+          ros-kilted-rmf-utils ros-kilted-gz-dartsim-vendor ros-kilted-ament-cmake-black
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_12_job_32:
+    name: rosidl-adapter performance-test-fixture launch-testing-ament-cmake ament-cmake-ros-core
+      rosidl-typesupport-interface
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_11_job_30
+    - stage_11_job_31
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-rosidl-adapter ros-kilted-performance-test-fixture ros-kilted-launch-testing-ament-cmake
+        ros-kilted-ament-cmake-ros-core ros-kilted-rosidl-typesupport-interface
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-rosidl-adapter ros-kilted-performance-test-fixture
+          ros-kilted-launch-testing-ament-cmake ros-kilted-ament-cmake-ros-core ros-kilted-rosidl-typesupport-interface
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_12_job_33:
+    name: fastdds rti-connext-dds-cmake-module rmw-implementation-cmake ament-index-cpp
+      spdlog-vendor
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_11_job_30
+    - stage_11_job_31
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-fastdds ros-kilted-rti-connext-dds-cmake-module ros-kilted-rmw-implementation-cmake
+        ros-kilted-ament-index-cpp ros-kilted-spdlog-vendor
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-fastdds ros-kilted-rti-connext-dds-cmake-module
+          ros-kilted-rmw-implementation-cmake ros-kilted-ament-index-cpp ros-kilted-spdlog-vendor
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_12_job_34:
+    name: gz-tools-vendor ros2-control-cmake orocos-kdl-vendor python-qt-binding smclib
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_11_job_30
+    - stage_11_job_31
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-gz-tools-vendor ros-kilted-ros2-control-cmake ros-kilted-orocos-kdl-vendor
+        ros-kilted-python-qt-binding ros-kilted-smclib
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-gz-tools-vendor ros-kilted-ros2-control-cmake
+          ros-kilted-orocos-kdl-vendor ros-kilted-python-qt-binding ros-kilted-smclib
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_12_job_35:
+    name: osqp-vendor autoware-cmake tango-icons-vendor keyboard-handler python-cmake-module
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_11_job_30
+    - stage_11_job_31
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-osqp-vendor ros-kilted-autoware-cmake ros-kilted-tango-icons-vendor
+        ros-kilted-keyboard-handler ros-kilted-python-cmake-module
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-osqp-vendor ros-kilted-autoware-cmake ros-kilted-tango-icons-vendor
+          ros-kilted-keyboard-handler ros-kilted-python-cmake-module
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_12_job_36:
+    name: gz-ogre-next-vendor launch-pytest grid-map-core tlsf rttest
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_11_job_30
+    - stage_11_job_31
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-gz-ogre-next-vendor ros-kilted-launch-pytest ros-kilted-grid-map-core
+        ros-kilted-tlsf ros-kilted-rttest
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-gz-ogre-next-vendor ros-kilted-launch-pytest ros-kilted-grid-map-core
+          ros-kilted-tlsf ros-kilted-rttest
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_12_job_37:
+    name: asio-cmake-module mimick-vendor
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_11_job_30
+    - stage_11_job_31
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-asio-cmake-module ros-kilted-mimick-vendor
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-asio-cmake-module ros-kilted-mimick-vendor
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_13_job_38:
+    name: rosidl-parser rcutils tracetools libyaml-vendor console-bridge-vendor
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_12_job_32
+    - stage_12_job_33
+    - stage_12_job_34
+    - stage_12_job_35
+    - stage_12_job_36
+    - stage_12_job_37
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-rosidl-parser ros-kilted-rcutils ros-kilted-tracetools
+        ros-kilted-libyaml-vendor ros-kilted-console-bridge-vendor
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-rosidl-parser ros-kilted-rcutils ros-kilted-tracetools
+          ros-kilted-libyaml-vendor ros-kilted-console-bridge-vendor
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_13_job_39:
+    name: gz-utils-vendor python-orocos-kdl-vendor autoware-utils-math qt-gui qt-gui-py-common
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_12_job_32
+    - stage_12_job_33
+    - stage_12_job_34
+    - stage_12_job_35
+    - stage_12_job_36
+    - stage_12_job_37
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-gz-utils-vendor ros-kilted-python-orocos-kdl-vendor ros-kilted-autoware-utils-math
+        ros-kilted-qt-gui ros-kilted-qt-gui-py-common
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-gz-utils-vendor ros-kilted-python-orocos-kdl-vendor
+          ros-kilted-autoware-utils-math ros-kilted-qt-gui ros-kilted-qt-gui-py-common
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_13_job_40:
+    name: qt-dotgraph autoware-adapi-specs grid-map-octomap grid-map-sdf
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_12_job_32
+    - stage_12_job_33
+    - stage_12_job_34
+    - stage_12_job_35
+    - stage_12_job_36
+    - stage_12_job_37
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-qt-dotgraph ros-kilted-autoware-adapi-specs ros-kilted-grid-map-octomap
+        ros-kilted-grid-map-sdf
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-qt-dotgraph ros-kilted-autoware-adapi-specs ros-kilted-grid-map-octomap
+          ros-kilted-grid-map-sdf
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_14_job_41:
+    name: rosidl-pycommon rosidl-runtime-c rosidl-generator-type-description rcpputils
+      urdfdom
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_13_job_38
+    - stage_13_job_39
+    - stage_13_job_40
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-rosidl-pycommon ros-kilted-rosidl-runtime-c ros-kilted-rosidl-generator-type-description
+        ros-kilted-rcpputils ros-kilted-urdfdom
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-rosidl-pycommon ros-kilted-rosidl-runtime-c ros-kilted-rosidl-generator-type-description
+          ros-kilted-rcpputils ros-kilted-urdfdom
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_14_job_42:
+    name: gz-math-vendor gz-plugin-vendor
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_13_job_38
+    - stage_13_job_39
+    - stage_13_job_40
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-gz-math-vendor ros-kilted-gz-plugin-vendor
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-gz-math-vendor ros-kilted-gz-plugin-vendor
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_15_job_43:
+    name: rosidl-cmake rosidl-runtime-cpp rosidl-dynamic-typesupport sdformat-vendor
+      gz-msgs-vendor
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_14_job_41
+    - stage_14_job_42
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-rosidl-cmake ros-kilted-rosidl-runtime-cpp ros-kilted-rosidl-dynamic-typesupport
+        ros-kilted-sdformat-vendor ros-kilted-gz-msgs-vendor
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-rosidl-cmake ros-kilted-rosidl-runtime-cpp ros-kilted-rosidl-dynamic-typesupport
+          ros-kilted-sdformat-vendor ros-kilted-gz-msgs-vendor
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_15_job_44:
+    name: gz-common-vendor pinocchio
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_14_job_41
+    - stage_14_job_42
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-gz-common-vendor ros-kilted-pinocchio
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-gz-common-vendor ros-kilted-pinocchio
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_16_job_45:
+    name: rosidl-generator-c rmw rosidl-dynamic-typesupport-fastrtps gz-transport-vendor
+      gz-rendering-vendor
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_15_job_43
+    - stage_15_job_44
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-rosidl-generator-c ros-kilted-rmw ros-kilted-rosidl-dynamic-typesupport-fastrtps
+        ros-kilted-gz-transport-vendor ros-kilted-gz-rendering-vendor
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-rosidl-generator-c ros-kilted-rmw ros-kilted-rosidl-dynamic-typesupport-fastrtps
+          ros-kilted-gz-transport-vendor ros-kilted-gz-rendering-vendor
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_16_job_46:
+    name: gz-physics-vendor gz-fuel-tools-vendor
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_15_job_43
+    - stage_15_job_44
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-gz-physics-vendor ros-kilted-gz-fuel-tools-vendor
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-gz-physics-vendor ros-kilted-gz-fuel-tools-vendor
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_17_job_47:
+    name: rosidl-generator-cpp rosidl-typesupport-introspection-c rmw-security-common
+      rmw-test-fixture gz-sensors-vendor
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_16_job_45
+    - stage_16_job_46
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-rosidl-generator-cpp ros-kilted-rosidl-typesupport-introspection-c
+        ros-kilted-rmw-security-common ros-kilted-rmw-test-fixture ros-kilted-gz-sensors-vendor
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-rosidl-generator-cpp ros-kilted-rosidl-typesupport-introspection-c
+          ros-kilted-rmw-security-common ros-kilted-rmw-test-fixture ros-kilted-gz-sensors-vendor
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_17_job_48:
+    name: gz-gui-vendor
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_16_job_45
+    - stage_16_job_46
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-gz-gui-vendor
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-gz-gui-vendor
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_18_job_49:
+    name: rosidl-typesupport-fastrtps-cpp rosidl-typesupport-introspection-cpp gz-sim-vendor
+      rosidl-typesupport-fastrtps-c
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_17_job_47
+    - stage_17_job_48
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-rosidl-typesupport-fastrtps-cpp ros-kilted-rosidl-typesupport-introspection-cpp
+        ros-kilted-gz-sim-vendor ros-kilted-rosidl-typesupport-fastrtps-c
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-rosidl-typesupport-fastrtps-cpp ros-kilted-rosidl-typesupport-introspection-cpp
+          ros-kilted-gz-sim-vendor ros-kilted-rosidl-typesupport-fastrtps-c
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_19_job_50:
+    name: rosidl-typesupport-c rmw-zenoh-cpp
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_18_job_49
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-rosidl-typesupport-c ros-kilted-rmw-zenoh-cpp
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-rosidl-typesupport-c ros-kilted-rmw-zenoh-cpp
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_20_job_51:
+    name: rosidl-typesupport-cpp rosidl-generator-rs rosidl-generator-py
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_19_job_50
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-rosidl-typesupport-cpp ros-kilted-rosidl-generator-rs
+        ros-kilted-rosidl-generator-py
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-rosidl-typesupport-cpp ros-kilted-rosidl-generator-rs
+          ros-kilted-rosidl-generator-py
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_21_job_52:
+    name: rosidl-core-runtime rosidl-core-generators builtin-interfaces unique-identifier-msgs
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_20_job_51
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-rosidl-core-runtime ros-kilted-rosidl-core-generators
+        ros-kilted-builtin-interfaces ros-kilted-unique-identifier-msgs
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-rosidl-core-runtime ros-kilted-rosidl-core-generators
+          ros-kilted-builtin-interfaces ros-kilted-unique-identifier-msgs
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_22_job_53:
+    name: service-msgs autoware-utils-uuid action-msgs type-description-interfaces
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_21_job_52
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-service-msgs ros-kilted-autoware-utils-uuid ros-kilted-action-msgs
+        ros-kilted-type-description-interfaces
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-service-msgs ros-kilted-autoware-utils-uuid ros-kilted-action-msgs
+          ros-kilted-type-description-interfaces
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_23_job_54:
+    name: rosidl-default-runtime rosidl-default-generators
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_22_job_53
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-rosidl-default-runtime ros-kilted-rosidl-default-generators
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-rosidl-default-runtime ros-kilted-rosidl-default-generators
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_24_job_55:
+    name: rmw-dds-common test-msgs rcl-interfaces std-msgs statistics-msgs
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_23_job_54
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-rmw-dds-common ros-kilted-test-msgs ros-kilted-rcl-interfaces
+        ros-kilted-std-msgs ros-kilted-statistics-msgs
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-rmw-dds-common ros-kilted-test-msgs ros-kilted-rcl-interfaces
+          ros-kilted-std-msgs ros-kilted-statistics-msgs
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_24_job_56:
+    name: lifecycle-msgs rosgraph-msgs std-srvs example-interfaces ros2cli-test-interfaces
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_23_job_54
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-lifecycle-msgs ros-kilted-rosgraph-msgs ros-kilted-std-srvs
+        ros-kilted-example-interfaces ros-kilted-ros2cli-test-interfaces
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-lifecycle-msgs ros-kilted-rosgraph-msgs ros-kilted-std-srvs
+          ros-kilted-example-interfaces ros-kilted-ros2cli-test-interfaces
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_24_job_57:
+    name: topic-tools-interfaces rosbag2-test-msgdefs autoware-common-msgs rviz-resource-interfaces
+      rosbag2-interfaces
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_23_job_54
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-topic-tools-interfaces ros-kilted-rosbag2-test-msgdefs
+        ros-kilted-autoware-common-msgs ros-kilted-rviz-resource-interfaces ros-kilted-rosbag2-interfaces
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-topic-tools-interfaces ros-kilted-rosbag2-test-msgdefs
+          ros-kilted-autoware-common-msgs ros-kilted-rviz-resource-interfaces ros-kilted-rosbag2-interfaces
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_24_job_58:
+    name: autoware-internal-metric-msgs autoware-control-msgs rclpy-message-converter-msgs
+      ur-dashboard-msgs rosapi-msgs
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_23_job_54
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-autoware-internal-metric-msgs ros-kilted-autoware-control-msgs
+        ros-kilted-rclpy-message-converter-msgs ros-kilted-ur-dashboard-msgs ros-kilted-rosapi-msgs
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-autoware-internal-metric-msgs ros-kilted-autoware-control-msgs
+          ros-kilted-rclpy-message-converter-msgs ros-kilted-ur-dashboard-msgs ros-kilted-rosapi-msgs
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_24_job_59:
+    name: data-tamer-msgs rosbridge-msgs turtlesim-msgs pendulum-msgs autoware-adapi-version-msgs
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_23_job_54
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-data-tamer-msgs ros-kilted-rosbridge-msgs ros-kilted-turtlesim-msgs
+        ros-kilted-pendulum-msgs ros-kilted-autoware-adapi-version-msgs
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-data-tamer-msgs ros-kilted-rosbridge-msgs ros-kilted-turtlesim-msgs
+          ros-kilted-pendulum-msgs ros-kilted-autoware-adapi-version-msgs
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_24_job_60:
+    name: twist-mux-msgs
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_23_job_54
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-twist-mux-msgs
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-twist-mux-msgs
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_25_job_61:
+    name: rmw-fastrtps-shared-cpp rmw-connextdds-common rmw-cyclonedds-cpp composition-interfaces
+      geometry-msgs
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_24_job_55
+    - stage_24_job_56
+    - stage_24_job_57
+    - stage_24_job_58
+    - stage_24_job_59
+    - stage_24_job_60
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-rmw-fastrtps-shared-cpp ros-kilted-rmw-connextdds-common
+        ros-kilted-rmw-cyclonedds-cpp ros-kilted-composition-interfaces ros-kilted-geometry-msgs
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-rmw-fastrtps-shared-cpp ros-kilted-rmw-connextdds-common
+          ros-kilted-rmw-cyclonedds-cpp ros-kilted-composition-interfaces ros-kilted-geometry-msgs
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_25_job_62:
+    name: rosidl-runtime-py pal-statistics-msgs controller-manager-msgs actionlib-msgs
+      bond
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_24_job_55
+    - stage_24_job_56
+    - stage_24_job_57
+    - stage_24_job_58
+    - stage_24_job_59
+    - stage_24_job_60
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-rosidl-runtime-py ros-kilted-pal-statistics-msgs ros-kilted-controller-manager-msgs
+        ros-kilted-actionlib-msgs ros-kilted-bond
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-rosidl-runtime-py ros-kilted-pal-statistics-msgs
+          ros-kilted-controller-manager-msgs ros-kilted-actionlib-msgs ros-kilted-bond
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_25_job_63:
+    name: autoware-internal-debug-msgs gps-msgs actuator-msgs velodyne-msgs ackermann-msgs
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_24_job_55
+    - stage_24_job_56
+    - stage_24_job_57
+    - stage_24_job_58
+    - stage_24_job_59
+    - stage_24_job_60
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-autoware-internal-debug-msgs ros-kilted-gps-msgs ros-kilted-actuator-msgs
+        ros-kilted-velodyne-msgs ros-kilted-ackermann-msgs
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-autoware-internal-debug-msgs ros-kilted-gps-msgs
+          ros-kilted-actuator-msgs ros-kilted-velodyne-msgs ros-kilted-ackermann-msgs
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_25_job_64:
+    name: apriltag-msgs polygon-msgs udp-msgs ffmpeg-image-transport-msgs rtcm-msgs
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_24_job_55
+    - stage_24_job_56
+    - stage_24_job_57
+    - stage_24_job_58
+    - stage_24_job_59
+    - stage_24_job_60
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-apriltag-msgs ros-kilted-polygon-msgs ros-kilted-udp-msgs
+        ros-kilted-ffmpeg-image-transport-msgs ros-kilted-rtcm-msgs
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-apriltag-msgs ros-kilted-polygon-msgs ros-kilted-udp-msgs
+          ros-kilted-ffmpeg-image-transport-msgs ros-kilted-rtcm-msgs
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_25_job_65:
+    name: rosgraph-monitor-msgs nmea-msgs ros2-socketcan-msgs can-msgs plotjuggler-msgs
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_24_job_55
+    - stage_24_job_56
+    - stage_24_job_57
+    - stage_24_job_58
+    - stage_24_job_59
+    - stage_24_job_60
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-rosgraph-monitor-msgs ros-kilted-nmea-msgs ros-kilted-ros2-socketcan-msgs
+        ros-kilted-can-msgs ros-kilted-plotjuggler-msgs
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-rosgraph-monitor-msgs ros-kilted-nmea-msgs ros-kilted-ros2-socketcan-msgs
+          ros-kilted-can-msgs ros-kilted-plotjuggler-msgs
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_25_job_66:
+    name: ouster-sensor-msgs mocap4r2-marker-viz-srvs
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_24_job_55
+    - stage_24_job_56
+    - stage_24_job_57
+    - stage_24_job_58
+    - stage_24_job_59
+    - stage_24_job_60
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-ouster-sensor-msgs ros-kilted-mocap4r2-marker-viz-srvs
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-ouster-sensor-msgs ros-kilted-mocap4r2-marker-viz-srvs
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_26_job_67:
+    name: rmw-fastrtps-dynamic-cpp rmw-fastrtps-cpp rmw-connextdds sensor-msgs trajectory-msgs
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_25_job_61
+    - stage_25_job_62
+    - stage_25_job_63
+    - stage_25_job_64
+    - stage_25_job_65
+    - stage_25_job_66
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-rmw-fastrtps-dynamic-cpp ros-kilted-rmw-fastrtps-cpp
+        ros-kilted-rmw-connextdds ros-kilted-sensor-msgs ros-kilted-trajectory-msgs
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-rmw-fastrtps-dynamic-cpp ros-kilted-rmw-fastrtps-cpp
+          ros-kilted-rmw-connextdds ros-kilted-sensor-msgs ros-kilted-trajectory-msgs
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_26_job_68:
+    name: diagnostic-msgs tf2-msgs shape-msgs octomap-msgs nav-msgs
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_25_job_61
+    - stage_25_job_62
+    - stage_25_job_63
+    - stage_25_job_64
+    - stage_25_job_65
+    - stage_25_job_66
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-diagnostic-msgs ros-kilted-tf2-msgs ros-kilted-shape-msgs
+        ros-kilted-octomap-msgs ros-kilted-nav-msgs
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-diagnostic-msgs ros-kilted-tf2-msgs ros-kilted-shape-msgs
+          ros-kilted-octomap-msgs ros-kilted-nav-msgs
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_26_job_69:
+    name: geographic-msgs autoware-perception-msgs nav-2d-msgs autoware-localization-msgs
+      vision-msgs
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_25_job_61
+    - stage_25_job_62
+    - stage_25_job_63
+    - stage_25_job_64
+    - stage_25_job_65
+    - stage_25_job_66
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-geographic-msgs ros-kilted-autoware-perception-msgs ros-kilted-nav-2d-msgs
+        ros-kilted-autoware-localization-msgs ros-kilted-vision-msgs
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-geographic-msgs ros-kilted-autoware-perception-msgs
+          ros-kilted-nav-2d-msgs ros-kilted-autoware-localization-msgs ros-kilted-vision-msgs
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_26_job_70:
+    name: ros-gz-interfaces marine-acoustic-msgs simulation-interfaces rosbridge-test-msgs
+      autoware-internal-localization-msgs
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_25_job_61
+    - stage_25_job_62
+    - stage_25_job_63
+    - stage_25_job_64
+    - stage_25_job_65
+    - stage_25_job_66
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-ros-gz-interfaces ros-kilted-marine-acoustic-msgs ros-kilted-simulation-interfaces
+        ros-kilted-rosbridge-test-msgs ros-kilted-autoware-internal-localization-msgs
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-ros-gz-interfaces ros-kilted-marine-acoustic-msgs
+          ros-kilted-simulation-interfaces ros-kilted-rosbridge-test-msgs ros-kilted-autoware-internal-localization-msgs
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_26_job_71:
+    name: cartographer-ros-msgs turtlebot3-msgs foxglove-msgs rmw-stats-shim graph-msgs
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_25_job_61
+    - stage_25_job_62
+    - stage_25_job_63
+    - stage_25_job_64
+    - stage_25_job_65
+    - stage_25_job_66
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-cartographer-ros-msgs ros-kilted-turtlebot3-msgs ros-kilted-foxglove-msgs
+        ros-kilted-rmw-stats-shim ros-kilted-graph-msgs
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-cartographer-ros-msgs ros-kilted-turtlebot3-msgs
+          ros-kilted-foxglove-msgs ros-kilted-rmw-stats-shim ros-kilted-graph-msgs
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_26_job_72:
+    name: slg-msgs autoware-v2x-msgs autoware-sensing-msgs
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_25_job_61
+    - stage_25_job_62
+    - stage_25_job_63
+    - stage_25_job_64
+    - stage_25_job_65
+    - stage_25_job_66
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-slg-msgs ros-kilted-autoware-v2x-msgs ros-kilted-autoware-sensing-msgs
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-slg-msgs ros-kilted-autoware-v2x-msgs ros-kilted-autoware-sensing-msgs
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_27_job_73:
+    name: rmw-implementation control-msgs object-recognition-msgs visualization-msgs
+      stereo-msgs
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_26_job_67
+    - stage_26_job_68
+    - stage_26_job_69
+    - stage_26_job_70
+    - stage_26_job_71
+    - stage_26_job_72
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-rmw-implementation ros-kilted-control-msgs ros-kilted-object-recognition-msgs
+        ros-kilted-visualization-msgs ros-kilted-stereo-msgs
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-rmw-implementation ros-kilted-control-msgs ros-kilted-object-recognition-msgs
+          ros-kilted-visualization-msgs ros-kilted-stereo-msgs
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_27_job_74:
+    name: autoware-planning-msgs sensor-msgs-py map-msgs autoware-map-msgs autoware-internal-perception-msgs
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_26_job_67
+    - stage_26_job_68
+    - stage_26_job_69
+    - stage_26_job_70
+    - stage_26_job_71
+    - stage_26_job_72
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-autoware-planning-msgs ros-kilted-sensor-msgs-py ros-kilted-map-msgs
+        ros-kilted-autoware-map-msgs ros-kilted-autoware-internal-perception-msgs
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-autoware-planning-msgs ros-kilted-sensor-msgs-py
+          ros-kilted-map-msgs ros-kilted-autoware-map-msgs ros-kilted-autoware-internal-perception-msgs
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_27_job_75:
+    name: autoware-adapi-v1-msgs autoware-system-msgs dwb-msgs pcl-msgs point-cloud-msg-wrapper
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_26_job_67
+    - stage_26_job_68
+    - stage_26_job_69
+    - stage_26_job_70
+    - stage_26_job_71
+    - stage_26_job_72
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-autoware-adapi-v1-msgs ros-kilted-autoware-system-msgs
+        ros-kilted-dwb-msgs ros-kilted-pcl-msgs ros-kilted-point-cloud-msg-wrapper
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-autoware-adapi-v1-msgs ros-kilted-autoware-system-msgs
+          ros-kilted-dwb-msgs ros-kilted-pcl-msgs ros-kilted-point-cloud-msg-wrapper
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_27_job_76:
+    name: py-trees-ros-interfaces
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_26_job_67
+    - stage_26_job_68
+    - stage_26_job_69
+    - stage_26_job_70
+    - stage_26_job_71
+    - stage_26_job_72
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-py-trees-ros-interfaces
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-py-trees-ros-interfaces
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_28_job_77:
+    name: rmw-test-fixture-implementation moveit-msgs common-interfaces autoware-internal-planning-msgs
+      autoware-vehicle-msgs
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_27_job_73
+    - stage_27_job_74
+    - stage_27_job_75
+    - stage_27_job_76
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-rmw-test-fixture-implementation ros-kilted-moveit-msgs
+        ros-kilted-common-interfaces ros-kilted-autoware-internal-planning-msgs ros-kilted-autoware-vehicle-msgs
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-rmw-test-fixture-implementation ros-kilted-moveit-msgs
+          ros-kilted-common-interfaces ros-kilted-autoware-internal-planning-msgs
+          ros-kilted-autoware-vehicle-msgs
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_28_job_78:
+    name: ur-msgs
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_27_job_73
+    - stage_27_job_74
+    - stage_27_job_75
+    - stage_27_job_76
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-ur-msgs
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-ur-msgs
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_29_job_79:
+    name: ament-cmake-ros autoware-internal-msgs
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_28_job_77
+    - stage_28_job_78
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-ament-cmake-ros ros-kilted-autoware-internal-msgs
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-ament-cmake-ros ros-kilted-autoware-internal-msgs
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_30_job_80:
+    name: rcl-logging-interface rcl-yaml-param-parser class-loader urdf-parser-plugin
+      tf2
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_29_job_79
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-rcl-logging-interface ros-kilted-rcl-yaml-param-parser
+        ros-kilted-class-loader ros-kilted-urdf-parser-plugin ros-kilted-tf2
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-rcl-logging-interface ros-kilted-rcl-yaml-param-parser
+          ros-kilted-class-loader ros-kilted-urdf-parser-plugin ros-kilted-tf2
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_30_job_81:
+    name: resource-retriever autoware-pyplot image-geometry tracetools-image-pipeline
+      autoware-kalman-filter
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_29_job_79
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-resource-retriever ros-kilted-autoware-pyplot ros-kilted-image-geometry
+        ros-kilted-tracetools-image-pipeline ros-kilted-autoware-kalman-filter
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-resource-retriever ros-kilted-autoware-pyplot
+          ros-kilted-image-geometry ros-kilted-tracetools-image-pipeline ros-kilted-autoware-kalman-filter
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_30_job_82:
+    name: ublox-msgs
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_29_job_79
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-ublox-msgs
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-ublox-msgs
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_31_job_83:
+    name: rcl-logging-spdlog pluginlib rviz-rendering tf2-eigen-kdl octomap-ros
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_30_job_80
+    - stage_30_job_81
+    - stage_30_job_82
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-rcl-logging-spdlog ros-kilted-pluginlib ros-kilted-rviz-rendering
+        ros-kilted-tf2-eigen-kdl ros-kilted-octomap-ros
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-rcl-logging-spdlog ros-kilted-pluginlib ros-kilted-rviz-rendering
+          ros-kilted-tf2-eigen-kdl ros-kilted-octomap-ros
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_32_job_84:
+    name: rcl urdf rviz-rendering-tests qt-gui-cpp
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_31_job_83
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-rcl ros-kilted-urdf ros-kilted-rviz-rendering-tests ros-kilted-qt-gui-cpp
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-rcl ros-kilted-urdf ros-kilted-rviz-rendering-tests
+          ros-kilted-qt-gui-cpp
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_33_job_85:
+    name: libstatistics-collector rcl-lifecycle rcl-action sdformat-urdf kdl-parser
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_32_job_84
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-libstatistics-collector ros-kilted-rcl-lifecycle ros-kilted-rcl-action
+        ros-kilted-sdformat-urdf ros-kilted-kdl-parser
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-libstatistics-collector ros-kilted-rcl-lifecycle
+          ros-kilted-rcl-action ros-kilted-sdformat-urdf ros-kilted-kdl-parser
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_33_job_86:
+    name: turtlebot3-description
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_32_job_84
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-turtlebot3-description
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-turtlebot3-description
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_34_job_87:
+    name: rclcpp rclpy
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_33_job_85
+    - stage_33_job_86
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-rclcpp ros-kilted-rclpy
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-rclcpp ros-kilted-rclpy
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_35_job_88:
+    name: rsl launch-ros rclcpp-lifecycle rclcpp-action ros2cli
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_34_job_87
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-rsl ros-kilted-launch-ros ros-kilted-rclcpp-lifecycle
+        ros-kilted-rclcpp-action ros-kilted-ros2cli
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-rsl ros-kilted-launch-ros ros-kilted-rclcpp-lifecycle
+          ros-kilted-rclcpp-action ros-kilted-ros2cli
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_35_job_89:
+    name: rclcpp-components tf2-py urdfdom-py geometric-shapes launch-param-builder
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_34_job_87
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-rclcpp-components ros-kilted-tf2-py ros-kilted-urdfdom-py
+        ros-kilted-geometric-shapes ros-kilted-launch-param-builder
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-rclcpp-components ros-kilted-tf2-py ros-kilted-urdfdom-py
+          ros-kilted-geometric-shapes ros-kilted-launch-param-builder
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_35_job_90:
+    name: autoware-utils-system laser-geometry behaviortree-cpp autoware-utils-visualization
+      rqt-gui
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_34_job_87
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-autoware-utils-system ros-kilted-laser-geometry ros-kilted-behaviortree-cpp
+        ros-kilted-autoware-utils-visualization ros-kilted-rqt-gui
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-autoware-utils-system ros-kilted-laser-geometry
+          ros-kilted-behaviortree-cpp ros-kilted-autoware-utils-visualization ros-kilted-rqt-gui
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_35_job_91:
+    name: autoware-component-interface-specs rclpy-message-converter filters cv-bridge
+      rqt-py-common
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_34_job_87
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-autoware-component-interface-specs ros-kilted-rclpy-message-converter
+        ros-kilted-filters ros-kilted-cv-bridge ros-kilted-rqt-py-common
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-autoware-component-interface-specs ros-kilted-rclpy-message-converter
+          ros-kilted-filters ros-kilted-cv-bridge ros-kilted-rqt-py-common
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_35_job_92:
+    name: autoware-utils-rclcpp autoware-utils-diagnostics camera-calibration-parsers
+      rosbridge-library grid-map-msgs
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_34_job_87
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-autoware-utils-rclcpp ros-kilted-autoware-utils-diagnostics
+        ros-kilted-camera-calibration-parsers ros-kilted-rosbridge-library ros-kilted-grid-map-msgs
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-autoware-utils-rclcpp ros-kilted-autoware-utils-diagnostics
+          ros-kilted-camera-calibration-parsers ros-kilted-rosbridge-library ros-kilted-grid-map-msgs
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_35_job_93:
+    name: rqt-gui-cpp autoware-qos-utils teleop-twist-keyboard py-binding-tools tlsf-cpp
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_34_job_87
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-rqt-gui-cpp ros-kilted-autoware-qos-utils ros-kilted-teleop-twist-keyboard
+        ros-kilted-py-binding-tools ros-kilted-tlsf-cpp
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-rqt-gui-cpp ros-kilted-autoware-qos-utils ros-kilted-teleop-twist-keyboard
+          ros-kilted-py-binding-tools ros-kilted-tlsf-cpp
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_35_job_94:
+    name: dummy-sensors dummy-map-server autoware-signal-processing hls-lfcd-lds-driver
+      mocap4r2-control-msgs
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_34_job_87
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-dummy-sensors ros-kilted-dummy-map-server ros-kilted-autoware-signal-processing
+        ros-kilted-hls-lfcd-lds-driver ros-kilted-mocap4r2-control-msgs
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-dummy-sensors ros-kilted-dummy-map-server ros-kilted-autoware-signal-processing
+          ros-kilted-hls-lfcd-lds-driver ros-kilted-mocap4r2-control-msgs
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_35_job_95:
+    name: demo-nodes-py quality-of-service-demo-py examples-rclpy-minimal-subscriber
+      examples-rclpy-minimal-service examples-rclpy-minimal-publisher
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_34_job_87
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-demo-nodes-py ros-kilted-quality-of-service-demo-py ros-kilted-examples-rclpy-minimal-subscriber
+        ros-kilted-examples-rclpy-minimal-service ros-kilted-examples-rclpy-minimal-publisher
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-demo-nodes-py ros-kilted-quality-of-service-demo-py
+          ros-kilted-examples-rclpy-minimal-subscriber ros-kilted-examples-rclpy-minimal-service
+          ros-kilted-examples-rclpy-minimal-publisher
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_35_job_96:
+    name: examples-rclpy-minimal-client examples-rclpy-minimal-action-server examples-rclpy-minimal-action-client
+      examples-rclpy-executors examples-rclcpp-multithreaded-executor
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_34_job_87
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-examples-rclpy-minimal-client ros-kilted-examples-rclpy-minimal-action-server
+        ros-kilted-examples-rclpy-minimal-action-client ros-kilted-examples-rclpy-executors
+        ros-kilted-examples-rclcpp-multithreaded-executor
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-examples-rclpy-minimal-client ros-kilted-examples-rclpy-minimal-action-server
+          ros-kilted-examples-rclpy-minimal-action-client ros-kilted-examples-rclpy-executors
+          ros-kilted-examples-rclcpp-multithreaded-executor
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_35_job_97:
+    name: examples-rclcpp-minimal-timer examples-rclcpp-minimal-service examples-rclcpp-minimal-publisher
+      examples-rclcpp-minimal-client action-tutorials-py
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_34_job_87
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-examples-rclcpp-minimal-timer ros-kilted-examples-rclcpp-minimal-service
+        ros-kilted-examples-rclcpp-minimal-publisher ros-kilted-examples-rclcpp-minimal-client
+        ros-kilted-action-tutorials-py
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-examples-rclcpp-minimal-timer ros-kilted-examples-rclcpp-minimal-service
+          ros-kilted-examples-rclcpp-minimal-publisher ros-kilted-examples-rclcpp-minimal-client
+          ros-kilted-action-tutorials-py
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_35_job_98:
+    name: io-context turtlebot3-teleop turtlebot3-example rslidar-msg mocap4r2-robot-gt-msgs
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_34_job_87
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-io-context ros-kilted-turtlebot3-teleop ros-kilted-turtlebot3-example
+        ros-kilted-rslidar-msg ros-kilted-mocap4r2-robot-gt-msgs
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-io-context ros-kilted-turtlebot3-teleop ros-kilted-turtlebot3-example
+          ros-kilted-rslidar-msg ros-kilted-mocap4r2-robot-gt-msgs
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_35_job_99:
+    name: mocap4r2-msgs autoware-node ros2-fmt-logger py-trees-ros-viewer cm-executors
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_34_job_87
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-mocap4r2-msgs ros-kilted-autoware-node ros-kilted-ros2-fmt-logger
+        ros-kilted-py-trees-ros-viewer ros-kilted-cm-executors
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-mocap4r2-msgs ros-kilted-autoware-node ros-kilted-ros2-fmt-logger
+          ros-kilted-py-trees-ros-viewer ros-kilted-cm-executors
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_35_job_100:
+    name: better-launch
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_34_job_87
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-better-launch
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-better-launch
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_36_job_101:
+    name: parameter-traits launch-testing-ros realtime-tools message-filters pal-statistics
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_35_job_88
+    - stage_35_job_89
+    - stage_35_job_90
+    - stage_35_job_91
+    - stage_35_job_92
+    - stage_35_job_93
+    - stage_35_job_94
+    - stage_35_job_95
+    - stage_35_job_96
+    - stage_35_job_97
+    - stage_35_job_98
+    - stage_35_job_99
+    - stage_35_job_100
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-parameter-traits ros-kilted-launch-testing-ros ros-kilted-realtime-tools
+        ros-kilted-message-filters ros-kilted-pal-statistics
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-parameter-traits ros-kilted-launch-testing-ros
+          ros-kilted-realtime-tools ros-kilted-message-filters ros-kilted-pal-statistics
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_36_job_102:
+    name: ros2lifecycle-test-fixtures rosbag2-test-common ros2multicast tf2-ros-py
+      topic-tools
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_35_job_88
+    - stage_35_job_89
+    - stage_35_job_90
+    - stage_35_job_91
+    - stage_35_job_92
+    - stage_35_job_93
+    - stage_35_job_94
+    - stage_35_job_95
+    - stage_35_job_96
+    - stage_35_job_97
+    - stage_35_job_98
+    - stage_35_job_99
+    - stage_35_job_100
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-ros2lifecycle-test-fixtures ros-kilted-rosbag2-test-common
+        ros-kilted-ros2multicast ros-kilted-tf2-ros-py ros-kilted-topic-tools
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-ros2lifecycle-test-fixtures ros-kilted-rosbag2-test-common
+          ros-kilted-ros2multicast ros-kilted-tf2-ros-py ros-kilted-topic-tools
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_36_job_103:
+    name: nav2-common srdfdom bondcpp rqt-gui-py autoware-utils-debug
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_35_job_88
+    - stage_35_job_89
+    - stage_35_job_90
+    - stage_35_job_91
+    - stage_35_job_92
+    - stage_35_job_93
+    - stage_35_job_94
+    - stage_35_job_95
+    - stage_35_job_96
+    - stage_35_job_97
+    - stage_35_job_98
+    - stage_35_job_99
+    - stage_35_job_100
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-nav2-common ros-kilted-srdfdom ros-kilted-bondcpp ros-kilted-rqt-gui-py
+        ros-kilted-autoware-utils-debug
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-nav2-common ros-kilted-srdfdom ros-kilted-bondcpp
+          ros-kilted-rqt-gui-py ros-kilted-autoware-utils-debug
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_36_job_104:
+    name: autoware-qp-interface autoware-osqp-interface ros-gz-bridge kinematics-interface
+      joy
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_35_job_88
+    - stage_35_job_89
+    - stage_35_job_90
+    - stage_35_job_91
+    - stage_35_job_92
+    - stage_35_job_93
+    - stage_35_job_94
+    - stage_35_job_95
+    - stage_35_job_96
+    - stage_35_job_97
+    - stage_35_job_98
+    - stage_35_job_99
+    - stage_35_job_100
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-autoware-qp-interface ros-kilted-autoware-osqp-interface
+        ros-kilted-ros-gz-bridge ros-kilted-kinematics-interface ros-kilted-joy
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-autoware-qp-interface ros-kilted-autoware-osqp-interface
+          ros-kilted-ros-gz-bridge ros-kilted-kinematics-interface ros-kilted-joy
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_36_job_105:
+    name: grid-map-cv camera-info-manager velodyne-laserscan data-tamer-cpp vision-opencv
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_35_job_88
+    - stage_35_job_89
+    - stage_35_job_90
+    - stage_35_job_91
+    - stage_35_job_92
+    - stage_35_job_93
+    - stage_35_job_94
+    - stage_35_job_95
+    - stage_35_job_96
+    - stage_35_job_97
+    - stage_35_job_98
+    - stage_35_job_99
+    - stage_35_job_100
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-grid-map-cv ros-kilted-camera-info-manager ros-kilted-velodyne-laserscan
+        ros-kilted-data-tamer-cpp ros-kilted-vision-opencv
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-grid-map-cv ros-kilted-camera-info-manager ros-kilted-velodyne-laserscan
+          ros-kilted-data-tamer-cpp ros-kilted-vision-opencv
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_36_job_106:
+    name: turtlesim topic-monitor quality-of-service-demo-cpp examples-rclcpp-minimal-subscriber
+      examples-rclcpp-minimal-composition
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_35_job_88
+    - stage_35_job_89
+    - stage_35_job_90
+    - stage_35_job_91
+    - stage_35_job_92
+    - stage_35_job_93
+    - stage_35_job_94
+    - stage_35_job_95
+    - stage_35_job_96
+    - stage_35_job_97
+    - stage_35_job_98
+    - stage_35_job_99
+    - stage_35_job_100
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-turtlesim ros-kilted-topic-monitor ros-kilted-quality-of-service-demo-cpp
+        ros-kilted-examples-rclcpp-minimal-subscriber ros-kilted-examples-rclcpp-minimal-composition
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-turtlesim ros-kilted-topic-monitor ros-kilted-quality-of-service-demo-cpp
+          ros-kilted-examples-rclcpp-minimal-subscriber ros-kilted-examples-rclcpp-minimal-composition
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_36_job_107:
+    name: examples-rclcpp-minimal-action-server examples-rclcpp-minimal-action-client
+      depthimage-to-laserscan action-tutorials-cpp autoware-vehicle-velocity-converter
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_35_job_88
+    - stage_35_job_89
+    - stage_35_job_90
+    - stage_35_job_91
+    - stage_35_job_92
+    - stage_35_job_93
+    - stage_35_job_94
+    - stage_35_job_95
+    - stage_35_job_96
+    - stage_35_job_97
+    - stage_35_job_98
+    - stage_35_job_99
+    - stage_35_job_100
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-examples-rclcpp-minimal-action-server ros-kilted-examples-rclcpp-minimal-action-client
+        ros-kilted-depthimage-to-laserscan ros-kilted-action-tutorials-cpp ros-kilted-autoware-vehicle-velocity-converter
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-examples-rclcpp-minimal-action-server ros-kilted-examples-rclcpp-minimal-action-client
+          ros-kilted-depthimage-to-laserscan ros-kilted-action-tutorials-cpp ros-kilted-autoware-vehicle-velocity-converter
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_36_job_108:
+    name: autoware-perception-objects-converter autoware-twist2accel autoware-stop-filter
+      mocap4r2-control lanelet2-examples
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_35_job_88
+    - stage_35_job_89
+    - stage_35_job_90
+    - stage_35_job_91
+    - stage_35_job_92
+    - stage_35_job_93
+    - stage_35_job_94
+    - stage_35_job_95
+    - stage_35_job_96
+    - stage_35_job_97
+    - stage_35_job_98
+    - stage_35_job_99
+    - stage_35_job_100
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-autoware-perception-objects-converter ros-kilted-autoware-twist2accel
+        ros-kilted-autoware-stop-filter ros-kilted-mocap4r2-control ros-kilted-lanelet2-examples
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-autoware-perception-objects-converter ros-kilted-autoware-twist2accel
+          ros-kilted-autoware-stop-filter ros-kilted-mocap4r2-control ros-kilted-lanelet2-examples
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_36_job_109:
+    name: ffmpeg-encoder-decoder serial-driver rslidar-sdk rplidar-ros ros2-socketcan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_35_job_88
+    - stage_35_job_89
+    - stage_35_job_90
+    - stage_35_job_91
+    - stage_35_job_92
+    - stage_35_job_93
+    - stage_35_job_94
+    - stage_35_job_95
+    - stage_35_job_96
+    - stage_35_job_97
+    - stage_35_job_98
+    - stage_35_job_99
+    - stage_35_job_100
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-ffmpeg-encoder-decoder ros-kilted-serial-driver ros-kilted-rslidar-sdk
+        ros-kilted-rplidar-ros ros-kilted-ros2-socketcan
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-ffmpeg-encoder-decoder ros-kilted-serial-driver
+          ros-kilted-rslidar-sdk ros-kilted-rplidar-ros ros-kilted-ros2-socketcan
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_36_job_110:
+    name: mocap4r2-marker-viz mocap4r2-marker-publisher laser-segmentation flex-sync
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_35_job_88
+    - stage_35_job_89
+    - stage_35_job_90
+    - stage_35_job_91
+    - stage_35_job_92
+    - stage_35_job_93
+    - stage_35_job_94
+    - stage_35_job_95
+    - stage_35_job_96
+    - stage_35_job_97
+    - stage_35_job_98
+    - stage_35_job_99
+    - stage_35_job_100
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-mocap4r2-marker-viz ros-kilted-mocap4r2-marker-publisher
+        ros-kilted-laser-segmentation ros-kilted-flex-sync
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-mocap4r2-marker-viz ros-kilted-mocap4r2-marker-publisher
+          ros-kilted-laser-segmentation ros-kilted-flex-sync
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_37_job_111:
+    name: generate-parameter-library ros2topic ros2node tf2-ros ros2test
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_36_job_101
+    - stage_36_job_102
+    - stage_36_job_103
+    - stage_36_job_104
+    - stage_36_job_105
+    - stage_36_job_106
+    - stage_36_job_107
+    - stage_36_job_108
+    - stage_36_job_109
+    - stage_36_job_110
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-generate-parameter-library ros-kilted-ros2topic ros-kilted-ros2node
+        ros-kilted-tf2-ros ros-kilted-ros2test
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-generate-parameter-library ros-kilted-ros2topic
+          ros-kilted-ros2node ros-kilted-tf2-ros ros-kilted-ros2test
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_37_job_112:
+    name: ros2pkg diagnostic-updater ros2interface ros2doctor rosbag2-storage
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_36_job_101
+    - stage_36_job_102
+    - stage_36_job_103
+    - stage_36_job_104
+    - stage_36_job_105
+    - stage_36_job_106
+    - stage_36_job_107
+    - stage_36_job_108
+    - stage_36_job_109
+    - stage_36_job_110
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-ros2pkg ros-kilted-diagnostic-updater ros-kilted-ros2interface
+        ros-kilted-ros2doctor ros-kilted-rosbag2-storage
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-ros2pkg ros-kilted-diagnostic-updater ros-kilted-ros2interface
+          ros-kilted-ros2doctor ros-kilted-rosbag2-storage
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_37_job_113:
+    name: nav2-msgs moveit-configs-utils nav2-voxel-grid point-cloud-transport image-transport
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_36_job_101
+    - stage_36_job_102
+    - stage_36_job_103
+    - stage_36_job_104
+    - stage_36_job_105
+    - stage_36_job_106
+    - stage_36_job_107
+    - stage_36_job_108
+    - stage_36_job_109
+    - stage_36_job_110
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-nav2-msgs ros-kilted-moveit-configs-utils ros-kilted-nav2-voxel-grid
+        ros-kilted-point-cloud-transport ros-kilted-image-transport
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-nav2-msgs ros-kilted-moveit-configs-utils ros-kilted-nav2-voxel-grid
+          ros-kilted-point-cloud-transport ros-kilted-image-transport
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_37_job_114:
+    name: logging-demo pcl-conversions rqt-console kinematics-interface-kdl tf2-tools
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_36_job_101
+    - stage_36_job_102
+    - stage_36_job_103
+    - stage_36_job_104
+    - stage_36_job_105
+    - stage_36_job_106
+    - stage_36_job_107
+    - stage_36_job_108
+    - stage_36_job_109
+    - stage_36_job_110
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-logging-demo ros-kilted-pcl-conversions ros-kilted-rqt-console
+        ros-kilted-kinematics-interface-kdl ros-kilted-tf2-tools
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-logging-demo ros-kilted-pcl-conversions ros-kilted-rqt-console
+          ros-kilted-kinematics-interface-kdl ros-kilted-tf2-tools
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_37_job_115:
+    name: rqt-plot ros2-controllers-test-nodes teleop-twist-joy camera-calibration
+      rqt-shell
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_36_job_101
+    - stage_36_job_102
+    - stage_36_job_103
+    - stage_36_job_104
+    - stage_36_job_105
+    - stage_36_job_106
+    - stage_36_job_107
+    - stage_36_job_108
+    - stage_36_job_109
+    - stage_36_job_110
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-rqt-plot ros-kilted-ros2-controllers-test-nodes ros-kilted-teleop-twist-joy
+        ros-kilted-camera-calibration ros-kilted-rqt-shell
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-rqt-plot ros-kilted-ros2-controllers-test-nodes
+          ros-kilted-teleop-twist-joy ros-kilted-camera-calibration ros-kilted-rqt-shell
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_37_job_116:
+    name: rqt-service-caller rqt-py-console rqt-publisher rqt-graph diagnostic-aggregator
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_36_job_101
+    - stage_36_job_102
+    - stage_36_job_103
+    - stage_36_job_104
+    - stage_36_job_105
+    - stage_36_job_106
+    - stage_36_job_107
+    - stage_36_job_108
+    - stage_36_job_109
+    - stage_36_job_110
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-rqt-service-caller ros-kilted-rqt-py-console ros-kilted-rqt-publisher
+        ros-kilted-rqt-graph ros-kilted-diagnostic-aggregator
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-rqt-service-caller ros-kilted-rqt-py-console ros-kilted-rqt-publisher
+          ros-kilted-rqt-graph ros-kilted-diagnostic-aggregator
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_37_job_117:
+    name: intra-process-demo image-tools demo-nodes-cpp-native demo-nodes-cpp composition
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_36_job_101
+    - stage_36_job_102
+    - stage_36_job_103
+    - stage_36_job_104
+    - stage_36_job_105
+    - stage_36_job_106
+    - stage_36_job_107
+    - stage_36_job_108
+    - stage_36_job_109
+    - stage_36_job_110
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-intra-process-demo ros-kilted-image-tools ros-kilted-demo-nodes-cpp-native
+        ros-kilted-demo-nodes-cpp ros-kilted-composition
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-intra-process-demo ros-kilted-image-tools ros-kilted-demo-nodes-cpp-native
+          ros-kilted-demo-nodes-cpp ros-kilted-composition
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_37_job_118:
+    name: plotjuggler autoware-core-sensing rqt-mocap4r2-control mocap4r2-dummy-driver
+      lanelet2
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_36_job_101
+    - stage_36_job_102
+    - stage_36_job_103
+    - stage_36_job_104
+    - stage_36_job_105
+    - stage_36_job_106
+    - stage_36_job_107
+    - stage_36_job_108
+    - stage_36_job_109
+    - stage_36_job_110
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-plotjuggler ros-kilted-autoware-core-sensing ros-kilted-rqt-mocap4r2-control
+        ros-kilted-mocap4r2-dummy-driver ros-kilted-lanelet2
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-plotjuggler ros-kilted-autoware-core-sensing ros-kilted-rqt-mocap4r2-control
+          ros-kilted-mocap4r2-dummy-driver ros-kilted-lanelet2
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_38_job_119:
+    name: joint-limits ros2service robot-state-publisher ros-testing ros2run
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_37_job_111
+    - stage_37_job_112
+    - stage_37_job_113
+    - stage_37_job_114
+    - stage_37_job_115
+    - stage_37_job_116
+    - stage_37_job_117
+    - stage_37_job_118
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-joint-limits ros-kilted-ros2service ros-kilted-robot-state-publisher
+        ros-kilted-ros-testing ros-kilted-ros2run
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-joint-limits ros-kilted-ros2service ros-kilted-robot-state-publisher
+          ros-kilted-ros-testing ros-kilted-ros2run
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_38_job_120:
+    name: ros2plugin ros2launch ros2action joint-state-publisher rosbag2-storage-sqlite3
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_37_job_111
+    - stage_37_job_112
+    - stage_37_job_113
+    - stage_37_job_114
+    - stage_37_job_115
+    - stage_37_job_116
+    - stage_37_job_117
+    - stage_37_job_118
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-ros2plugin ros-kilted-ros2launch ros-kilted-ros2action
+        ros-kilted-joint-state-publisher ros-kilted-rosbag2-storage-sqlite3
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-ros2plugin ros-kilted-ros2launch ros-kilted-ros2action
+          ros-kilted-joint-state-publisher ros-kilted-rosbag2-storage-sqlite3
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_38_job_121:
+    name: rosbag2-storage-mcap tf2-kdl tf2-geometry-msgs tf2-eigen rviz-common
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_37_job_111
+    - stage_37_job_112
+    - stage_37_job_113
+    - stage_37_job_114
+    - stage_37_job_115
+    - stage_37_job_116
+    - stage_37_job_117
+    - stage_37_job_118
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-rosbag2-storage-mcap ros-kilted-tf2-kdl ros-kilted-tf2-geometry-msgs
+        ros-kilted-tf2-eigen ros-kilted-rviz-common
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-rosbag2-storage-mcap ros-kilted-tf2-kdl ros-kilted-tf2-geometry-msgs
+          ros-kilted-tf2-eigen ros-kilted-rviz-common
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_38_job_122:
+    name: autoware-utils-logging opennav-docking-core ros-gz-sim ros-gz-image nav2-simple-commander
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_37_job_111
+    - stage_37_job_112
+    - stage_37_job_113
+    - stage_37_job_114
+    - stage_37_job_115
+    - stage_37_job_116
+    - stage_37_job_117
+    - stage_37_job_118
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-autoware-utils-logging ros-kilted-opennav-docking-core
+        ros-kilted-ros-gz-sim ros-kilted-ros-gz-image ros-kilted-nav2-simple-commander
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-autoware-utils-logging ros-kilted-opennav-docking-core
+          ros-kilted-ros-gz-sim ros-kilted-ros-gz-image ros-kilted-nav2-simple-commander
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_38_job_123:
+    name: tf2-bullet rqt-msg velodyne-pointcloud velodyne-driver zstd-image-transport
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_37_job_111
+    - stage_37_job_112
+    - stage_37_job_113
+    - stage_37_job_114
+    - stage_37_job_115
+    - stage_37_job_116
+    - stage_37_job_117
+    - stage_37_job_118
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-tf2-bullet ros-kilted-rqt-msg ros-kilted-velodyne-pointcloud
+        ros-kilted-velodyne-driver ros-kilted-zstd-image-transport
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-tf2-bullet ros-kilted-rqt-msg ros-kilted-velodyne-pointcloud
+          ros-kilted-velodyne-driver ros-kilted-zstd-image-transport
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_38_job_124:
+    name: theora-image-transport compressed-image-transport compressed-depth-image-transport
+      image-view image-publisher
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_37_job_111
+    - stage_37_job_112
+    - stage_37_job_113
+    - stage_37_job_114
+    - stage_37_job_115
+    - stage_37_job_116
+    - stage_37_job_117
+    - stage_37_job_118
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-theora-image-transport ros-kilted-compressed-image-transport
+        ros-kilted-compressed-depth-image-transport ros-kilted-image-view ros-kilted-image-publisher
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-theora-image-transport ros-kilted-compressed-image-transport
+          ros-kilted-compressed-depth-image-transport ros-kilted-image-view ros-kilted-image-publisher
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_38_job_125:
+    name: rqt-topic rqt-reconfigure rqt-image-view turtlebot3-node image-common
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_37_job_111
+    - stage_37_job_112
+    - stage_37_job_113
+    - stage_37_job_114
+    - stage_37_job_115
+    - stage_37_job_116
+    - stage_37_job_117
+    - stage_37_job_118
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-rqt-topic ros-kilted-rqt-reconfigure ros-kilted-rqt-image-view
+        ros-kilted-turtlebot3-node ros-kilted-image-common
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-rqt-topic ros-kilted-rqt-reconfigure ros-kilted-rqt-image-view
+          ros-kilted-turtlebot3-node ros-kilted-image-common
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_38_job_126:
+    name: ublox-gps py-trees-ros self-test diagnostic-common-diagnostics apriltag-draw
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_37_job_111
+    - stage_37_job_112
+    - stage_37_job_113
+    - stage_37_job_114
+    - stage_37_job_115
+    - stage_37_job_116
+    - stage_37_job_117
+    - stage_37_job_118
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-ublox-gps ros-kilted-py-trees-ros ros-kilted-self-test
+        ros-kilted-diagnostic-common-diagnostics ros-kilted-apriltag-draw
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-ublox-gps ros-kilted-py-trees-ros ros-kilted-self-test
+          ros-kilted-diagnostic-common-diagnostics ros-kilted-apriltag-draw
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_38_job_127:
+    name: apriltag-detector v4l2-camera twist-mux rqt-tf-tree rosgraph-monitor
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_37_job_111
+    - stage_37_job_112
+    - stage_37_job_113
+    - stage_37_job_114
+    - stage_37_job_115
+    - stage_37_job_116
+    - stage_37_job_117
+    - stage_37_job_118
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-apriltag-detector ros-kilted-v4l2-camera ros-kilted-twist-mux
+        ros-kilted-rqt-tf-tree ros-kilted-rosgraph-monitor
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-apriltag-detector ros-kilted-v4l2-camera ros-kilted-twist-mux
+          ros-kilted-rqt-tf-tree ros-kilted-rosgraph-monitor
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_38_job_128:
+    name: nobleo-socketcan-bridge foxglove-compressed-video-transport ffmpeg-image-transport
+      apriltag-ros
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_37_job_111
+    - stage_37_job_112
+    - stage_37_job_113
+    - stage_37_job_114
+    - stage_37_job_115
+    - stage_37_job_116
+    - stage_37_job_117
+    - stage_37_job_118
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-nobleo-socketcan-bridge ros-kilted-foxglove-compressed-video-transport
+        ros-kilted-ffmpeg-image-transport ros-kilted-apriltag-ros
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-nobleo-socketcan-bridge ros-kilted-foxglove-compressed-video-transport
+          ros-kilted-ffmpeg-image-transport ros-kilted-apriltag-ros
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_39_job_129:
+    name: hardware-interface ros2param sros2 ros2lifecycle joint-state-publisher-gui
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_38_job_119
+    - stage_38_job_120
+    - stage_38_job_121
+    - stage_38_job_122
+    - stage_38_job_123
+    - stage_38_job_124
+    - stage_38_job_125
+    - stage_38_job_126
+    - stage_38_job_127
+    - stage_38_job_128
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-hardware-interface ros-kilted-ros2param ros-kilted-sros2
+        ros-kilted-ros2lifecycle ros-kilted-joint-state-publisher-gui
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-hardware-interface ros-kilted-ros2param ros-kilted-sros2
+          ros-kilted-ros2lifecycle ros-kilted-joint-state-publisher-gui
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_39_job_130:
+    name: rosbag2-storage-default-plugins nav2-util tf2-sensor-msgs rviz-visual-testing-framework
+      interactive-markers
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_38_job_119
+    - stage_38_job_120
+    - stage_38_job_121
+    - stage_38_job_122
+    - stage_38_job_123
+    - stage_38_job_124
+    - stage_38_job_125
+    - stage_38_job_126
+    - stage_38_job_127
+    - stage_38_job_128
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-rosbag2-storage-default-plugins ros-kilted-nav2-util
+        ros-kilted-tf2-sensor-msgs ros-kilted-rviz-visual-testing-framework ros-kilted-interactive-markers
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-rosbag2-storage-default-plugins ros-kilted-nav2-util
+          ros-kilted-tf2-sensor-msgs ros-kilted-rviz-visual-testing-framework ros-kilted-interactive-markers
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_39_job_131:
+    name: autoware-utils-geometry warehouse-ros autoware-lanelet2-extension control-toolbox
+      robot-localization
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_38_job_119
+    - stage_38_job_120
+    - stage_38_job_121
+    - stage_38_job_122
+    - stage_38_job_123
+    - stage_38_job_124
+    - stage_38_job_125
+    - stage_38_job_126
+    - stage_38_job_127
+    - stage_38_job_128
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-autoware-utils-geometry ros-kilted-warehouse-ros ros-kilted-autoware-lanelet2-extension
+        ros-kilted-control-toolbox ros-kilted-robot-localization
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-autoware-utils-geometry ros-kilted-warehouse-ros
+          ros-kilted-autoware-lanelet2-extension ros-kilted-control-toolbox ros-kilted-robot-localization
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_39_job_132:
+    name: nav2-minimal-tb4-description image-proc laser-filters nav2-minimal-tb3-sim
+      rosapi
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_38_job_119
+    - stage_38_job_120
+    - stage_38_job_121
+    - stage_38_job_122
+    - stage_38_job_123
+    - stage_38_job_124
+    - stage_38_job_125
+    - stage_38_job_126
+    - stage_38_job_127
+    - stage_38_job_128
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-nav2-minimal-tb4-description ros-kilted-image-proc ros-kilted-laser-filters
+        ros-kilted-nav2-minimal-tb3-sim ros-kilted-rosapi
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-nav2-minimal-tb4-description ros-kilted-image-proc
+          ros-kilted-laser-filters ros-kilted-nav2-minimal-tb3-sim ros-kilted-rosapi
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_39_job_133:
+    name: image-rotate rqt-srv rqt-action autoware-localization-util velodyne
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_38_job_119
+    - stage_38_job_120
+    - stage_38_job_121
+    - stage_38_job_122
+    - stage_38_job_123
+    - stage_38_job_124
+    - stage_38_job_125
+    - stage_38_job_126
+    - stage_38_job_127
+    - stage_38_job_128
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-image-rotate ros-kilted-rqt-srv ros-kilted-rqt-action
+        ros-kilted-autoware-localization-util ros-kilted-velodyne
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-image-rotate ros-kilted-rqt-srv ros-kilted-rqt-action
+          ros-kilted-autoware-localization-util ros-kilted-velodyne
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_39_job_134:
+    name: rviz-imu-plugin image-transport-plugins pendulum-control lifecycle dummy-robot-bringup
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_38_job_119
+    - stage_38_job_120
+    - stage_38_job_121
+    - stage_38_job_122
+    - stage_38_job_123
+    - stage_38_job_124
+    - stage_38_job_125
+    - stage_38_job_126
+    - stage_38_job_127
+    - stage_38_job_128
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-rviz-imu-plugin ros-kilted-image-transport-plugins ros-kilted-pendulum-control
+        ros-kilted-lifecycle ros-kilted-dummy-robot-bringup
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-rviz-imu-plugin ros-kilted-image-transport-plugins
+          ros-kilted-pendulum-control ros-kilted-lifecycle ros-kilted-dummy-robot-bringup
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_39_job_135:
+    name: autoware-core-vehicle ublox sbg-driver ouster-ros odom-to-tf-ros2
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_38_job_119
+    - stage_38_job_120
+    - stage_38_job_121
+    - stage_38_job_122
+    - stage_38_job_123
+    - stage_38_job_124
+    - stage_38_job_125
+    - stage_38_job_126
+    - stage_38_job_127
+    - stage_38_job_128
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-autoware-core-vehicle ros-kilted-ublox ros-kilted-sbg-driver
+        ros-kilted-ouster-ros ros-kilted-odom-to-tf-ros2
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-autoware-core-vehicle ros-kilted-ublox ros-kilted-sbg-driver
+          ros-kilted-ouster-ros ros-kilted-odom-to-tf-ros2
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_39_job_136:
+    name: mocap4r2-robot-gt diagnostics camera-ros apriltag-detector-umich apriltag-detector-mit
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_38_job_119
+    - stage_38_job_120
+    - stage_38_job_121
+    - stage_38_job_122
+    - stage_38_job_123
+    - stage_38_job_124
+    - stage_38_job_125
+    - stage_38_job_126
+    - stage_38_job_127
+    - stage_38_job_128
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-mocap4r2-robot-gt ros-kilted-diagnostics ros-kilted-camera-ros
+        ros-kilted-apriltag-detector-umich ros-kilted-apriltag-detector-mit
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-mocap4r2-robot-gt ros-kilted-diagnostics ros-kilted-camera-ros
+          ros-kilted-apriltag-detector-umich ros-kilted-apriltag-detector-mit
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_40_job_137:
+    name: hardware-interface-testing controller-interface ros2component rosbag2-cpp
+      nav2-map-server
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_39_job_129
+    - stage_39_job_130
+    - stage_39_job_131
+    - stage_39_job_132
+    - stage_39_job_133
+    - stage_39_job_134
+    - stage_39_job_135
+    - stage_39_job_136
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-hardware-interface-testing ros-kilted-controller-interface
+        ros-kilted-ros2component ros-kilted-rosbag2-cpp ros-kilted-nav2-map-server
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-hardware-interface-testing ros-kilted-controller-interface
+          ros-kilted-ros2component ros-kilted-rosbag2-cpp ros-kilted-nav2-map-server
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_40_job_138:
+    name: nav2-lifecycle-manager nav2-behavior-tree rviz-default-plugins autoware-interpolation
+      nav-2d-utils
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_39_job_129
+    - stage_39_job_130
+    - stage_39_job_131
+    - stage_39_job_132
+    - stage_39_job_133
+    - stage_39_job_134
+    - stage_39_job_135
+    - stage_39_job_136
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-nav2-lifecycle-manager ros-kilted-nav2-behavior-tree
+        ros-kilted-rviz-default-plugins ros-kilted-autoware-interpolation ros-kilted-nav-2d-utils
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-nav2-lifecycle-manager ros-kilted-nav2-behavior-tree
+          ros-kilted-rviz-default-plugins ros-kilted-autoware-interpolation ros-kilted-nav-2d-utils
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_40_job_139:
+    name: autoware-test-utils autoware-vehicle-info-utils autoware-objects-of-interest-marker-interface
+      autoware-utils-tf nav2-velocity-smoother
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_39_job_129
+    - stage_39_job_130
+    - stage_39_job_131
+    - stage_39_job_132
+    - stage_39_job_133
+    - stage_39_job_134
+    - stage_39_job_135
+    - stage_39_job_136
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-autoware-test-utils ros-kilted-autoware-vehicle-info-utils
+        ros-kilted-autoware-objects-of-interest-marker-interface ros-kilted-autoware-utils-tf
+        ros-kilted-nav2-velocity-smoother
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-autoware-test-utils ros-kilted-autoware-vehicle-info-utils
+          ros-kilted-autoware-objects-of-interest-marker-interface ros-kilted-autoware-utils-tf
+          ros-kilted-nav2-velocity-smoother
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_40_job_140:
+    name: nav2-amcl sros2-cmake autoware-geography-utils nav2-minimal-tb4-sim transmission-interface
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_39_job_129
+    - stage_39_job_130
+    - stage_39_job_131
+    - stage_39_job_132
+    - stage_39_job_133
+    - stage_39_job_134
+    - stage_39_job_135
+    - stage_39_job_136
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-nav2-amcl ros-kilted-sros2-cmake ros-kilted-autoware-geography-utils
+        ros-kilted-nav2-minimal-tb4-sim ros-kilted-transmission-interface
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-nav2-amcl ros-kilted-sros2-cmake ros-kilted-autoware-geography-utils
+          ros-kilted-nav2-minimal-tb4-sim ros-kilted-transmission-interface
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_40_job_141:
+    name: geometry2 stereo-image-proc depth-image-proc warehouse-ros-sqlite rosbridge-server
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_39_job_129
+    - stage_39_job_130
+    - stage_39_job_131
+    - stage_39_job_132
+    - stage_39_job_133
+    - stage_39_job_134
+    - stage_39_job_135
+    - stage_39_job_136
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-geometry2 ros-kilted-stereo-image-proc ros-kilted-depth-image-proc
+        ros-kilted-warehouse-ros-sqlite ros-kilted-rosbridge-server
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-geometry2 ros-kilted-stereo-image-proc ros-kilted-depth-image-proc
+          ros-kilted-warehouse-ros-sqlite ros-kilted-rosbridge-server
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_40_job_142:
+    name: autoware-map-projection-loader autoware-ekf-localizer usb-cam pointcloud-to-laserscan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_39_job_129
+    - stage_39_job_130
+    - stage_39_job_131
+    - stage_39_job_132
+    - stage_39_job_133
+    - stage_39_job_134
+    - stage_39_job_135
+    - stage_39_job_136
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-autoware-map-projection-loader ros-kilted-autoware-ekf-localizer
+        ros-kilted-usb-cam ros-kilted-pointcloud-to-laserscan
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-autoware-map-projection-loader ros-kilted-autoware-ekf-localizer
+          ros-kilted-usb-cam ros-kilted-pointcloud-to-laserscan
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_41_job_143:
+    name: controller-manager ros2cli-common-extensions rosbag2-compression nav2-costmap-2d
+      rviz2
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_40_job_137
+    - stage_40_job_138
+    - stage_40_job_139
+    - stage_40_job_140
+    - stage_40_job_141
+    - stage_40_job_142
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-controller-manager ros-kilted-ros2cli-common-extensions
+        ros-kilted-rosbag2-compression ros-kilted-nav2-costmap-2d ros-kilted-rviz2
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-controller-manager ros-kilted-ros2cli-common-extensions
+          ros-kilted-rosbag2-compression ros-kilted-nav2-costmap-2d ros-kilted-rviz2
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_41_job_144:
+    name: autoware-motion-utils autoware-lanelet2-utils slam-toolbox grid-map-ros
+      autoware-global-parameter-loader
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_40_job_137
+    - stage_40_job_138
+    - stage_40_job_139
+    - stage_40_job_140
+    - stage_40_job_141
+    - stage_40_job_142
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-autoware-motion-utils ros-kilted-autoware-lanelet2-utils
+        ros-kilted-slam-toolbox ros-kilted-grid-map-ros ros-kilted-autoware-global-parameter-loader
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-autoware-motion-utils ros-kilted-autoware-lanelet2-utils
+          ros-kilted-slam-toolbox ros-kilted-grid-map-ros ros-kilted-autoware-global-parameter-loader
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_41_job_145:
+    name: cartographer-ros octomap-rviz-plugins image-pipeline rosx-introspection
+      rviz-satellite
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_40_job_137
+    - stage_40_job_138
+    - stage_40_job_139
+    - stage_40_job_140
+    - stage_40_job_141
+    - stage_40_job_142
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-cartographer-ros ros-kilted-octomap-rviz-plugins ros-kilted-image-pipeline
+        ros-kilted-rosx-introspection ros-kilted-rviz-satellite
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-cartographer-ros ros-kilted-octomap-rviz-plugins
+          ros-kilted-image-pipeline ros-kilted-rosx-introspection ros-kilted-rviz-satellite
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_41_job_146:
+    name: rosbridge-suite battery-state-broadcaster
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_40_job_137
+    - stage_40_job_138
+    - stage_40_job_139
+    - stage_40_job_140
+    - stage_40_job_141
+    - stage_40_job_142
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-rosbridge-suite ros-kilted-battery-state-broadcaster
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-rosbridge-suite ros-kilted-battery-state-broadcaster
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_42_job_147:
+    name: forward-command-controller rosbag2-compression-zstd nav2-core costmap-queue
+      autoware-planning-test-manager
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_41_job_143
+    - stage_41_job_144
+    - stage_41_job_145
+    - stage_41_job_146
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-forward-command-controller ros-kilted-rosbag2-compression-zstd
+        ros-kilted-nav2-core ros-kilted-costmap-queue ros-kilted-autoware-planning-test-manager
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-forward-command-controller ros-kilted-rosbag2-compression-zstd
+          ros-kilted-nav2-core ros-kilted-costmap-queue ros-kilted-autoware-planning-test-manager
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_42_job_148:
+    name: autoware-trajectory autoware-route-handler autoware-planning-factor-interface
+      joint-trajectory-controller nav2-collision-monitor
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_41_job_143
+    - stage_41_job_144
+    - stage_41_job_145
+    - stage_41_job_146
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-autoware-trajectory ros-kilted-autoware-route-handler
+        ros-kilted-autoware-planning-factor-interface ros-kilted-joint-trajectory-controller
+        ros-kilted-nav2-collision-monitor
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-autoware-trajectory ros-kilted-autoware-route-handler
+          ros-kilted-autoware-planning-factor-interface ros-kilted-joint-trajectory-controller
+          ros-kilted-nav2-collision-monitor
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_42_job_149:
+    name: steering-controllers-library joint-state-broadcaster diff-drive-controller
+      pose-broadcaster force-torque-sensor-broadcaster
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_41_job_143
+    - stage_41_job_144
+    - stage_41_job_145
+    - stage_41_job_146
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-steering-controllers-library ros-kilted-joint-state-broadcaster
+        ros-kilted-diff-drive-controller ros-kilted-pose-broadcaster ros-kilted-force-torque-sensor-broadcaster
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-steering-controllers-library ros-kilted-joint-state-broadcaster
+          ros-kilted-diff-drive-controller ros-kilted-pose-broadcaster ros-kilted-force-torque-sensor-broadcaster
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_42_job_150:
+    name: ur-description motion-primitives-controllers tricycle-controller state-interfaces-broadcaster
+      range-sensor-broadcaster
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_41_job_143
+    - stage_41_job_144
+    - stage_41_job_145
+    - stage_41_job_146
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-ur-description ros-kilted-motion-primitives-controllers
+        ros-kilted-tricycle-controller ros-kilted-state-interfaces-broadcaster ros-kilted-range-sensor-broadcaster
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-ur-description ros-kilted-motion-primitives-controllers
+          ros-kilted-tricycle-controller ros-kilted-state-interfaces-broadcaster ros-kilted-range-sensor-broadcaster
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_42_job_151:
+    name: pid-controller parallel-gripper-controller omni-wheel-drive-controller mecanum-drive-controller
+      imu-sensor-broadcaster
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_41_job_143
+    - stage_41_job_144
+    - stage_41_job_145
+    - stage_41_job_146
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-pid-controller ros-kilted-parallel-gripper-controller
+        ros-kilted-omni-wheel-drive-controller ros-kilted-mecanum-drive-controller
+        ros-kilted-imu-sensor-broadcaster
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-pid-controller ros-kilted-parallel-gripper-controller
+          ros-kilted-omni-wheel-drive-controller ros-kilted-mecanum-drive-controller
+          ros-kilted-imu-sensor-broadcaster
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_42_job_152:
+    name: gps-sensor-broadcaster gpio-controllers chained-filter-controller admittance-controller
+      ros2controlcli
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_41_job_143
+    - stage_41_job_144
+    - stage_41_job_145
+    - stage_41_job_146
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-gps-sensor-broadcaster ros-kilted-gpio-controllers ros-kilted-chained-filter-controller
+        ros-kilted-admittance-controller ros-kilted-ros2controlcli
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-gps-sensor-broadcaster ros-kilted-gpio-controllers
+          ros-kilted-chained-filter-controller ros-kilted-admittance-controller ros-kilted-ros2controlcli
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_42_job_153:
+    name: ros-core autoware-map-loader autoware-map-height-fitter gz-ros2-control
+      grid-map-visualization
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_41_job_143
+    - stage_41_job_144
+    - stage_41_job_145
+    - stage_41_job_146
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-ros-core ros-kilted-autoware-map-loader ros-kilted-autoware-map-height-fitter
+        ros-kilted-gz-ros2-control ros-kilted-grid-map-visualization
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-ros-core ros-kilted-autoware-map-loader ros-kilted-autoware-map-height-fitter
+          ros-kilted-gz-ros2-control ros-kilted-grid-map-visualization
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_42_job_154:
+    name: grid-map-rviz-plugin grid-map-loader grid-map-filters autoware-planning-topic-converter
+      autoware-simple-pure-pursuit
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_41_job_143
+    - stage_41_job_144
+    - stage_41_job_145
+    - stage_41_job_146
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-grid-map-rviz-plugin ros-kilted-grid-map-loader ros-kilted-grid-map-filters
+        ros-kilted-autoware-planning-topic-converter ros-kilted-autoware-simple-pure-pursuit
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-grid-map-rviz-plugin ros-kilted-grid-map-loader
+          ros-kilted-grid-map-filters ros-kilted-autoware-planning-topic-converter
+          ros-kilted-autoware-simple-pure-pursuit
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_42_job_155:
+    name: autoware-default-adapi turtlebot3-cartographer turtlebot3-bringup ros-gz-sim-demos
+      rviz-visual-tools
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_41_job_143
+    - stage_41_job_144
+    - stage_41_job_145
+    - stage_41_job_146
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-autoware-default-adapi ros-kilted-turtlebot3-cartographer
+        ros-kilted-turtlebot3-bringup ros-kilted-ros-gz-sim-demos ros-kilted-rviz-visual-tools
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-autoware-default-adapi ros-kilted-turtlebot3-cartographer
+          ros-kilted-turtlebot3-bringup ros-kilted-ros-gz-sim-demos ros-kilted-rviz-visual-tools
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_42_job_156:
+    name: grid-map-pcl grid-map-costmap-2d foxglove-bridge
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_41_job_143
+    - stage_41_job_144
+    - stage_41_job_145
+    - stage_41_job_146
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-grid-map-pcl ros-kilted-grid-map-costmap-2d ros-kilted-foxglove-bridge
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-grid-map-pcl ros-kilted-grid-map-costmap-2d ros-kilted-foxglove-bridge
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_43_job_157:
+    name: position-controllers rosbag2-transport nav2-controller dwb-core nav2-route
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_42_job_147
+    - stage_42_job_148
+    - stage_42_job_149
+    - stage_42_job_150
+    - stage_42_job_151
+    - stage_42_job_152
+    - stage_42_job_153
+    - stage_42_job_154
+    - stage_42_job_155
+    - stage_42_job_156
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-position-controllers ros-kilted-rosbag2-transport ros-kilted-nav2-controller
+        ros-kilted-dwb-core ros-kilted-nav2-route
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-position-controllers ros-kilted-rosbag2-transport
+          ros-kilted-nav2-controller ros-kilted-dwb-core ros-kilted-nav2-route
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_43_job_158:
+    name: nav2-regulated-pure-pursuit-controller autoware-velocity-smoother opennav-docking-bt
+      nav2-waypoint-follower nav2-theta-star-planner
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_42_job_147
+    - stage_42_job_148
+    - stage_42_job_149
+    - stage_42_job_150
+    - stage_42_job_151
+    - stage_42_job_152
+    - stage_42_job_153
+    - stage_42_job_154
+    - stage_42_job_155
+    - stage_42_job_156
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-nav2-regulated-pure-pursuit-controller ros-kilted-autoware-velocity-smoother
+        ros-kilted-opennav-docking-bt ros-kilted-nav2-waypoint-follower ros-kilted-nav2-theta-star-planner
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-nav2-regulated-pure-pursuit-controller ros-kilted-autoware-velocity-smoother
+          ros-kilted-opennav-docking-bt ros-kilted-nav2-waypoint-follower ros-kilted-nav2-theta-star-planner
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_43_job_159:
+    name: nav2-smoother nav2-smac-planner nav2-planner nav2-navfn-planner nav2-mppi-controller
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_42_job_147
+    - stage_42_job_148
+    - stage_42_job_149
+    - stage_42_job_150
+    - stage_42_job_151
+    - stage_42_job_152
+    - stage_42_job_153
+    - stage_42_job_154
+    - stage_42_job_155
+    - stage_42_job_156
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-nav2-smoother ros-kilted-nav2-smac-planner ros-kilted-nav2-planner
+        ros-kilted-nav2-navfn-planner ros-kilted-nav2-mppi-controller
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-nav2-smoother ros-kilted-nav2-smac-planner ros-kilted-nav2-planner
+          ros-kilted-nav2-navfn-planner ros-kilted-nav2-mppi-controller
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_43_job_160:
+    name: nav2-constrained-smoother nav2-bt-navigator nav2-behaviors velocity-controllers
+      effort-controllers
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_42_job_147
+    - stage_42_job_148
+    - stage_42_job_149
+    - stage_42_job_150
+    - stage_42_job_151
+    - stage_42_job_152
+    - stage_42_job_153
+    - stage_42_job_154
+    - stage_42_job_155
+    - stage_42_job_156
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-nav2-constrained-smoother ros-kilted-nav2-bt-navigator
+        ros-kilted-nav2-behaviors ros-kilted-velocity-controllers ros-kilted-effort-controllers
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-nav2-constrained-smoother ros-kilted-nav2-bt-navigator
+          ros-kilted-nav2-behaviors ros-kilted-velocity-controllers ros-kilted-effort-controllers
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_43_job_161:
+    name: ur-controllers tricycle-steering-controller bicycle-steering-controller
+      ackermann-steering-controller ros2-control
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_42_job_147
+    - stage_42_job_148
+    - stage_42_job_149
+    - stage_42_job_150
+    - stage_42_job_151
+    - stage_42_job_152
+    - stage_42_job_153
+    - stage_42_job_154
+    - stage_42_job_155
+    - stage_42_job_156
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-ur-controllers ros-kilted-tricycle-steering-controller
+        ros-kilted-bicycle-steering-controller ros-kilted-ackermann-steering-controller
+        ros-kilted-ros2-control
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-ur-controllers ros-kilted-tricycle-steering-controller
+          ros-kilted-bicycle-steering-controller ros-kilted-ackermann-steering-controller
+          ros-kilted-ros2-control
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_43_job_162:
+    name: autoware-path-generator autoware-mission-planner autoware-lanelet2-map-visualizer
+      autoware-pose-initializer autoware-adapi-adaptors
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_42_job_147
+    - stage_42_job_148
+    - stage_42_job_149
+    - stage_42_job_150
+    - stage_42_job_151
+    - stage_42_job_152
+    - stage_42_job_153
+    - stage_42_job_154
+    - stage_42_job_155
+    - stage_42_job_156
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-autoware-path-generator ros-kilted-autoware-mission-planner
+        ros-kilted-autoware-lanelet2-map-visualizer ros-kilted-autoware-pose-initializer
+        ros-kilted-autoware-adapi-adaptors
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-autoware-path-generator ros-kilted-autoware-mission-planner
+          ros-kilted-autoware-lanelet2-map-visualizer ros-kilted-autoware-pose-initializer
+          ros-kilted-autoware-adapi-adaptors
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_43_job_163:
+    name: autoware-core-control ros-gz
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_42_job_147
+    - stage_42_job_148
+    - stage_42_job_149
+    - stage_42_job_150
+    - stage_42_job_151
+    - stage_42_job_152
+    - stage_42_job_153
+    - stage_42_job_154
+    - stage_42_job_155
+    - stage_42_job_156
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-autoware-core-control ros-kilted-ros-gz
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-autoware-core-control ros-kilted-ros-gz
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_44_job_164:
+    name: moveit-resources-panda-moveit-config moveit-resources-fanuc-moveit-config
+      rosbag2-py nav2-graceful-controller dwb-plugins
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_43_job_157
+    - stage_43_job_158
+    - stage_43_job_159
+    - stage_43_job_160
+    - stage_43_job_161
+    - stage_43_job_162
+    - stage_43_job_163
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-moveit-resources-panda-moveit-config ros-kilted-moveit-resources-fanuc-moveit-config
+        ros-kilted-rosbag2-py ros-kilted-nav2-graceful-controller ros-kilted-dwb-plugins
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-moveit-resources-panda-moveit-config ros-kilted-moveit-resources-fanuc-moveit-config
+          ros-kilted-rosbag2-py ros-kilted-nav2-graceful-controller ros-kilted-dwb-plugins
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_44_job_165:
+    name: dwb-critics pcl-ros nav2-rviz-plugins nav2-rotation-shim-controller autoware-behavior-velocity-planner-common
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_43_job_157
+    - stage_43_job_158
+    - stage_43_job_159
+    - stage_43_job_160
+    - stage_43_job_161
+    - stage_43_job_162
+    - stage_43_job_163
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-dwb-critics ros-kilted-pcl-ros ros-kilted-nav2-rviz-plugins
+        ros-kilted-nav2-rotation-shim-controller ros-kilted-autoware-behavior-velocity-planner-common
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-dwb-critics ros-kilted-pcl-ros ros-kilted-nav2-rviz-plugins
+          ros-kilted-nav2-rotation-shim-controller ros-kilted-autoware-behavior-velocity-planner-common
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_44_job_166:
+    name: ur-robot-driver ros2-controllers autoware-core-map autoware-core-api swri-console
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_43_job_157
+    - stage_43_job_158
+    - stage_43_job_159
+    - stage_43_job_160
+    - stage_43_job_161
+    - stage_43_job_162
+    - stage_43_job_163
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-ur-robot-driver ros-kilted-ros2-controllers ros-kilted-autoware-core-map
+        ros-kilted-autoware-core-api ros-kilted-swri-console
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-ur-robot-driver ros-kilted-ros2-controllers ros-kilted-autoware-core-map
+          ros-kilted-autoware-core-api ros-kilted-swri-console
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_44_job_167:
+    name: plotjuggler-ros gz-ros2-control-demos apriltag-tools
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_43_job_157
+    - stage_43_job_158
+    - stage_43_job_159
+    - stage_43_job_160
+    - stage_43_job_161
+    - stage_43_job_162
+    - stage_43_job_163
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-plotjuggler-ros ros-kilted-gz-ros2-control-demos ros-kilted-apriltag-tools
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-plotjuggler-ros ros-kilted-gz-ros2-control-demos
+          ros-kilted-apriltag-tools
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_45_job_168:
+    name: moveit-core ros2bag opennav-docking nav2-dwb-controller rqt-bag
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_44_job_164
+    - stage_44_job_165
+    - stage_44_job_166
+    - stage_44_job_167
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-moveit-core ros-kilted-ros2bag ros-kilted-opennav-docking
+        ros-kilted-nav2-dwb-controller ros-kilted-rqt-bag
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-moveit-core ros-kilted-ros2bag ros-kilted-opennav-docking
+          ros-kilted-nav2-dwb-controller ros-kilted-rqt-bag
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_45_job_169:
+    name: autoware-object-recognition-utils autoware-utils-pcl autoware-point-types
+      octomap-server perception-pcl
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_44_job_164
+    - stage_44_job_165
+    - stage_44_job_166
+    - stage_44_job_167
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-autoware-object-recognition-utils ros-kilted-autoware-utils-pcl
+        ros-kilted-autoware-point-types ros-kilted-octomap-server ros-kilted-perception-pcl
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-autoware-object-recognition-utils ros-kilted-autoware-utils-pcl
+          ros-kilted-autoware-point-types ros-kilted-octomap-server ros-kilted-perception-pcl
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_45_job_170:
+    name: ur-calibration moveit-resources dual-laser-merger
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_44_job_164
+    - stage_44_job_165
+    - stage_44_job_166
+    - stage_44_job_167
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-ur-calibration ros-kilted-moveit-resources ros-kilted-dual-laser-merger
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-ur-calibration ros-kilted-moveit-resources ros-kilted-dual-laser-merger
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_46_job_171:
+    name: moveit-ros-occupancy-map-monitor moveit-simple-controller-manager moveit-resources-prbt-ikfast-manipulator-plugin
+      pilz-industrial-motion-planner-testutils chomp-motion-planner
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_45_job_168
+    - stage_45_job_169
+    - stage_45_job_170
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-moveit-ros-occupancy-map-monitor ros-kilted-moveit-simple-controller-manager
+        ros-kilted-moveit-resources-prbt-ikfast-manipulator-plugin ros-kilted-pilz-industrial-motion-planner-testutils
+        ros-kilted-chomp-motion-planner
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-moveit-ros-occupancy-map-monitor ros-kilted-moveit-simple-controller-manager
+          ros-kilted-moveit-resources-prbt-ikfast-manipulator-plugin ros-kilted-pilz-industrial-motion-planner-testutils
+          ros-kilted-chomp-motion-planner
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_46_job_172:
+    name: rosbag2-tests moveit-planners-stomp navigation2 autoware-motion-velocity-planner-common
+      autoware-behavior-velocity-planner
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_45_job_168
+    - stage_45_job_169
+    - stage_45_job_170
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-rosbag2-tests ros-kilted-moveit-planners-stomp ros-kilted-navigation2
+        ros-kilted-autoware-motion-velocity-planner-common ros-kilted-autoware-behavior-velocity-planner
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-rosbag2-tests ros-kilted-moveit-planners-stomp
+          ros-kilted-navigation2 ros-kilted-autoware-motion-velocity-planner-common
+          ros-kilted-autoware-behavior-velocity-planner
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_46_job_173:
+    name: autoware-crop-box-filter autoware-ground-filter autoware-ndt-scan-matcher
+      autoware-downsample-filters grid-map-demos
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_45_job_168
+    - stage_45_job_169
+    - stage_45_job_170
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-autoware-crop-box-filter ros-kilted-autoware-ground-filter
+        ros-kilted-autoware-ndt-scan-matcher ros-kilted-autoware-downsample-filters
+        ros-kilted-grid-map-demos
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-autoware-crop-box-filter ros-kilted-autoware-ground-filter
+          ros-kilted-autoware-ndt-scan-matcher ros-kilted-autoware-downsample-filters
+          ros-kilted-grid-map-demos
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_46_job_174:
+    name: autoware-utils
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_45_job_168
+    - stage_45_job_169
+    - stage_45_job_170
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-autoware-utils
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-autoware-utils
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_47_job_175:
+    name: moveit-ros-planning moveit-planners-chomp rosbag2 nav2-bringup autoware-motion-velocity-planner
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_46_job_171
+    - stage_46_job_172
+    - stage_46_job_173
+    - stage_46_job_174
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-moveit-ros-planning ros-kilted-moveit-planners-chomp
+        ros-kilted-rosbag2 ros-kilted-nav2-bringup ros-kilted-autoware-motion-velocity-planner
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-moveit-ros-planning ros-kilted-moveit-planners-chomp
+          ros-kilted-rosbag2 ros-kilted-nav2-bringup ros-kilted-autoware-motion-velocity-planner
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_47_job_176:
+    name: autoware-motion-velocity-obstacle-stop-module autoware-behavior-velocity-stop-line-module
+      autoware-euclidean-cluster-object-detector moveit-plugins autoware-core-localization
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_46_job_171
+    - stage_46_job_172
+    - stage_46_job_173
+    - stage_46_job_174
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-autoware-motion-velocity-obstacle-stop-module ros-kilted-autoware-behavior-velocity-stop-line-module
+        ros-kilted-autoware-euclidean-cluster-object-detector ros-kilted-moveit-plugins
+        ros-kilted-autoware-core-localization
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-autoware-motion-velocity-obstacle-stop-module
+          ros-kilted-autoware-behavior-velocity-stop-line-module ros-kilted-autoware-euclidean-cluster-object-detector
+          ros-kilted-moveit-plugins ros-kilted-autoware-core-localization
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_47_job_177:
+    name: moveit-ros-control-interface grid-map
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_46_job_171
+    - stage_46_job_172
+    - stage_46_job_173
+    - stage_46_job_174
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-moveit-ros-control-interface ros-kilted-grid-map
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-moveit-ros-control-interface ros-kilted-grid-map
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_48_job_178:
+    name: moveit-kinematics moveit-ros-warehouse moveit-ros-robot-interaction moveit-planners-ompl
+      rqt-bag-plugins
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_47_job_175
+    - stage_47_job_176
+    - stage_47_job_177
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-moveit-kinematics ros-kilted-moveit-ros-warehouse ros-kilted-moveit-ros-robot-interaction
+        ros-kilted-moveit-planners-ompl ros-kilted-rqt-bag-plugins
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-moveit-kinematics ros-kilted-moveit-ros-warehouse
+          ros-kilted-moveit-ros-robot-interaction ros-kilted-moveit-planners-ompl
+          ros-kilted-rqt-bag-plugins
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_48_job_179:
+    name: ros-base turtlebot3-navigation2 moveit-ros-perception autoware-core-planning
+      autoware-core-perception
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_47_job_175
+    - stage_47_job_176
+    - stage_47_job_177
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-ros-base ros-kilted-turtlebot3-navigation2 ros-kilted-moveit-ros-perception
+        ros-kilted-autoware-core-planning ros-kilted-autoware-core-perception
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-ros-base ros-kilted-turtlebot3-navigation2 ros-kilted-moveit-ros-perception
+          ros-kilted-autoware-core-planning ros-kilted-autoware-core-perception
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_48_job_180:
+    name: moveit-visual-tools livox-ros-driver2
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_47_job_175
+    - stage_47_job_176
+    - stage_47_job_177
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-moveit-visual-tools ros-kilted-livox-ros-driver2
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-moveit-visual-tools ros-kilted-livox-ros-driver2
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_49_job_181:
+    name: moveit-ros-move-group moveit-ros-benchmarks rqt-common-plugins simulation
+      perception
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_48_job_178
+    - stage_48_job_179
+    - stage_48_job_180
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-moveit-ros-move-group ros-kilted-moveit-ros-benchmarks
+        ros-kilted-rqt-common-plugins ros-kilted-simulation ros-kilted-perception
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-moveit-ros-move-group ros-kilted-moveit-ros-benchmarks
+          ros-kilted-rqt-common-plugins ros-kilted-simulation ros-kilted-perception
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_49_job_182:
+    name: turtlebot3 autoware-core
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_48_job_178
+    - stage_48_job_179
+    - stage_48_job_180
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-turtlebot3 ros-kilted-autoware-core
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-turtlebot3 ros-kilted-autoware-core
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_50_job_183:
+    name: moveit-ros-planning-interface moveit-resources-prbt-moveit-config desktop
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_49_job_181
+    - stage_49_job_182
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-moveit-ros-planning-interface ros-kilted-moveit-resources-prbt-moveit-config
+        ros-kilted-desktop
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-moveit-ros-planning-interface ros-kilted-moveit-resources-prbt-moveit-config
+          ros-kilted-desktop
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_51_job_184:
+    name: moveit-ros-visualization moveit-resources-prbt-pg70-support moveit-py moveit-hybrid-planning
+      desktop-full
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_50_job_183
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-moveit-ros-visualization ros-kilted-moveit-resources-prbt-pg70-support
+        ros-kilted-moveit-py ros-kilted-moveit-hybrid-planning ros-kilted-desktop-full
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-moveit-ros-visualization ros-kilted-moveit-resources-prbt-pg70-support
+          ros-kilted-moveit-py ros-kilted-moveit-hybrid-planning ros-kilted-desktop-full
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_52_job_185:
+    name: moveit-setup-framework pilz-industrial-motion-planner moveit-servo moveit-ros
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_51_job_184
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-moveit-setup-framework ros-kilted-pilz-industrial-motion-planner
+        ros-kilted-moveit-servo ros-kilted-moveit-ros
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-moveit-setup-framework ros-kilted-pilz-industrial-motion-planner
+          ros-kilted-moveit-servo ros-kilted-moveit-ros
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_53_job_186:
+    name: moveit-setup-core-plugins moveit-setup-controllers moveit-setup-app-plugins
+      moveit-setup-srdf-plugins moveit-planners
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_52_job_185
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-moveit-setup-core-plugins ros-kilted-moveit-setup-controllers
+        ros-kilted-moveit-setup-app-plugins ros-kilted-moveit-setup-srdf-plugins ros-kilted-moveit-planners
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-moveit-setup-core-plugins ros-kilted-moveit-setup-controllers
+          ros-kilted-moveit-setup-app-plugins ros-kilted-moveit-setup-srdf-plugins
+          ros-kilted-moveit-planners
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_53_job_187:
+    name: moveit-ros-trajectory-cache
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_52_job_185
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-moveit-ros-trajectory-cache
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-moveit-ros-trajectory-cache
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_54_job_188:
+    name: moveit-setup-assistant ur-moveit-config moveit-runtime
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_53_job_186
+    - stage_53_job_187
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-moveit-setup-assistant ros-kilted-ur-moveit-config ros-kilted-moveit-runtime
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-moveit-setup-assistant ros-kilted-ur-moveit-config
+          ros-kilted-moveit-runtime
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+  stage_55_job_189:
+    name: ur-simulation-gz ur moveit
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    needs:
+    - stage_54_job_188
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    - name: Build ros-kilted-ur-simulation-gz ros-kilted-ur ros-kilted-moveit
+      env:
+        ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        CURRENT_RECIPES: ros-kilted-ur-simulation-gz ros-kilted-ur ros-kilted-moveit
+        BUILD_TARGET: ''
+      run: |
+        export CI=azure
+        export GIT_BRANCH=$BUILD_SOURCEBRANCHNAME
+        export FEEDSTOCK_NAME=$(basename ${BUILD_REPOSITORY_NAME})
+        .scripts/build_unix.sh --target $BUILD_TARGET
+name: build_linux64
+on:
+  push:
+    branches:
+    - buildbranch_linux
