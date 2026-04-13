@@ -73,6 +73,10 @@ packages_select_by_deps:
   - gz_ros2_control
   - gz_ros2_control_demos
 
+  - mujoco_vendor
+  - mujoco_ros2_control
+  - mujoco_ros2_control_msgs
+
   - rviz_visual_tools
 
   - ur
